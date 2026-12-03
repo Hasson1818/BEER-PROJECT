@@ -33,12 +33,42 @@ body {
   background: linear-gradient(180deg, #16213b 0%, #6b4d6e 45%, #f0a35e 75%, #a88f66 100%);
 }
 
-#bg {
+/* Illustrated background (shared/art). Flipped so the lone figure stands beside the folder, not behind it. */
+.art-bg {
+  position: fixed;
+  inset: -3%;
+  background: url('../../shared/art/home-wide.webp') center 60% / cover no-repeat;
+  transform: scaleX(-1);
+  animation: art-drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes art-drift {
+  from {
+    transform: scaleX(-1) scale(1);
+  }
+  to {
+    transform: scaleX(-1) scale(1.06) translate(1.5%, -1%);
+  }
+}
+
+/* Warm dust drifting through the golden light. */
+.dust {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle, rgba(255, 226, 170, 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 210, 150, 0.7) 0 1.5px, transparent 2.5px);
+  background-size: 180px 160px, 260px 230px;
+  background-position: 0 0, 90px 60px;
+  animation: dust-float 60s linear infinite;
+}
+
+@keyframes dust-float {
+  to {
+    background-position: -360px -320px, -170px -400px;
+  }
 }
 
 .vignette {
@@ -339,6 +369,58 @@ a.btn {
 .group small {
   font-size: 0.85rem;
   opacity: 0.8;
+}
+
+.group::before {
+  content: '';
+  display: block;
+  height: 86px;
+  margin: -14px -18px 8px;
+  border-radius: 8px 8px 0 0;
+  background: var(--olive-600) center / cover no-repeat;
+}
+
+.group[data-pick='combat']::before {
+  background-image: url('../../shared/art/group-combat.webp');
+  background-position: center 30%;
+}
+
+.group[data-pick='support']::before {
+  background-image: url('../../shared/art/group-support.webp');
+  background-position: center 35%;
+}
+
+.group[data-pick='noncombat']::before {
+  background-image: url('../../shared/art/group-noncombat.webp');
+  background-position: center 30%;
+}
+
+.group .stage-tag {
+  top: 8px;
+}
+
+.stage-thumb {
+  position: relative;
+  flex: none;
+  width: 92px;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  background: var(--olive-600) center / cover no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.stage-thumb .stage-number {
+  position: absolute;
+  bottom: -6px;
+  inset-inline-start: -6px;
+  width: 30px;
+  height: 30px;
+  font-size: 0.85rem;
+  box-shadow: 0 0 0 2px var(--khaki-200);
+}
+
+.stage:has(.stage-thumb) {
+  padding: 10px 12px;
 }
 
 .stage-tag.soon {
@@ -849,6 +931,15 @@ body.ready .journey {
   .vignette {
     background: linear-gradient(to top, rgba(20, 22, 14, 0.6), transparent 60%);
   }
+
+  .art-bg {
+    background-image: url('../../shared/art/home-tall.webp');
+    background-position: center top;
+  }
+
+  .stage-thumb {
+    width: 72px;
+  }
 }
 
 @media (hover: none) {
@@ -858,6 +949,11 @@ body.ready .journey {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .art-bg,
+  .dust {
+    animation: none;
+  }
+
   .folder,
   .btn,
   .toast {

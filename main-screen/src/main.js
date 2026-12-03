@@ -1,15 +1,17 @@
 import './style.css';
-import { createBackground } from './scene.js';
 import { loadSave } from '../../shared/save.js';
 import { ACHIEVEMENTS, STAGES, unlocked, progress, syncFromResults } from '../../shared/achievements.js';
 
-const canvas = document.getElementById('bg');
-try {
-  createBackground(canvas);
-} catch (error) {
-  // No WebGL: the CSS gradient on <body> stays as the background.
-  console.warn('3D background unavailable', error);
-  canvas.remove();
+// Illustrated thumbnails (shared/art/stage-<id>.webp) go on every stage card, before the picker copies them.
+const STAGE_ART = import.meta.glob('../../shared/art/stage-*.webp', { eager: true, query: '?url', import: 'default' });
+for (const a of document.querySelectorAll('#stage-pool .stage')) {
+  const url = STAGE_ART[`../../shared/art/stage-${a.getAttribute('href').split('/')[1]}.webp`];
+  if (!url) continue;
+  const thumb = document.createElement('span');
+  thumb.className = 'stage-thumb';
+  thumb.style.backgroundImage = `url("${url}")`;
+  thumb.append(a.querySelector('.stage-number'));
+  a.prepend(thumb);
 }
 
 // Each stage has its own page; the save remembers which one you were in.

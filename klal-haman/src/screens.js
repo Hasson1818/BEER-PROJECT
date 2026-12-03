@@ -134,19 +134,22 @@ export function questionnaire(game) {
   });
 }
 
+// Illustrated rooms and faces (shared/art/kh-*.webp). A scene names them with `bg` and `who.art`.
+const ART = import.meta.glob('../../shared/art/kh-*.webp', { eager: true, query: '?url', import: 'default' });
+const art = (name) => (name ? ART[`../../shared/art/kh-${name}.webp`] : undefined);
+
 /**
  * A room in "מתקן רמות": a full-screen scene with a backdrop and a person, and a dialogue box in it.
- * `script(api)` runs the scene; api.say(text), api.ask(text, choices) → index, api.setScene(place, who).
+ * `script(api)` runs the scene; api.say(text), api.ask(text, choices) → index, api.setScene(place, who, bg).
  */
-export function roomScene(game, { place, who }, script) {
+export function roomScene(game, { place, who, bg }, script) {
   return showScreen(game, 'kh-room-screen', async (root, close) => {
     const backdrop = el('div', 'kh-room');
     const placeTag = el('div', 'kh-place', place);
     const person = el('div', 'kh-person');
-    const face = el('div', 'kh-face', who?.icon ?? '🙂');
-    const tag = el('div', 'kh-who', who ? `${who.name} · ${who.title}` : '');
+    const face = el('div', 'kh-face');
+    const tag = el('div', 'kh-who');
     person.append(face, tag);
-    person.hidden = !who;
     const box = el('div', 'kh-dialogue');
     const speaker = el('div', 'kh-speaker', '');
     const text = el('p', 'kh-text', '');
@@ -155,19 +158,34 @@ export function roomScene(game, { place, who }, script) {
     backdrop.append(placeTag, person, box);
     root.append(backdrop);
 
+    let current = who;
+    function show(nextWho, nextBg) {
+      current = nextWho;
+      const room = art(nextBg);
+      backdrop.style.backgroundImage = room ? `linear-gradient(180deg, rgba(10, 16, 28, 0.05), rgba(10, 16, 28, 0.8)), url("${room}")` : '';
+      person.hidden = !nextWho;
+      if (!nextWho) return;
+      const portrait = art(nextWho.art);
+      face.classList.toggle('has-art', Boolean(portrait));
+      face.style.backgroundImage = portrait ? `url("${portrait}")` : '';
+      face.textContent = portrait ? '' : nextWho.icon ?? '🙂';
+      tag.textContent = `${nextWho.name} · ${nextWho.title}`;
+      // Replay the fade-in for every new scene.
+      backdrop.classList.remove('kh-enter');
+      void backdrop.offsetWidth;
+      backdrop.classList.add('kh-enter');
+    }
+    show(who, bg);
+
     const api = {
-      setScene(nextPlace, nextWho) {
+      setScene(nextPlace, nextWho, nextBg = bg) {
         placeTag.textContent = nextPlace;
-        person.hidden = !nextWho;
-        if (nextWho) {
-          face.textContent = nextWho.icon ?? '🙂';
-          tag.textContent = `${nextWho.name} · ${nextWho.title}`;
-        }
+        show(nextWho, nextBg);
       },
-      say(line, from = who?.name ?? '') {
+      say(line, from = current?.name ?? '') {
         return api.ask(line, ['המשך ◂'], from).then(() => undefined);
       },
-      ask(line, options, from = who?.name ?? '') {
+      ask(line, options, from = current?.name ?? '') {
         speaker.textContent = from;
         text.textContent = line;
         choices.innerHTML = '';

@@ -194,15 +194,15 @@ async function interview(game) {
   await ui.interlude('יום ד׳. רכבת לתל אביב, ואז אוטובוס…', 2000);
   const track = TRACKS[state.track ?? trackFor(state)];
   const interest = INTERESTS.find((i) => i.id === state.interest);
-  const result = await roomScene(game, { place: 'מתקן רמות · כניסה · 09:40', who: { name: 'שומר', title: 'בכניסה', icon: '💂' } }, async (api) => {
+  const result = await roomScene(game, { place: 'מתקן רמות · כניסה · 09:40', bg: 'entrance', who: { name: 'שומר', title: 'בכניסה', icon: '💂', art: 'guard' } }, async (api) => {
     await api.say('בוקר טוב. תעודה? לאן?');
     await api.ask('…', ['ריאיון מקצועי, מיוני חמ״ן. קומה 6.'], 'אני');
     await api.say('מעלית משמאל. טלפונים נשארים בתיק, כבויים.');
-    api.setScene('קומה 6 · מסדרון המתנה · 09:55', { name: 'מועמדת', title: 'מחכה גם היא', icon: '🧑‍🎓' });
+    api.setScene('קומה 6 · מסדרון המתנה · 09:55', { name: 'מועמדת', title: 'מחכה גם היא', icon: '🧑‍🎓', art: 'candidate' }, 'corridor');
     await api.say('גם את/ה לריאיון? אני כבר פעם שנייה פה. בפעם הראשונה עשיתי פה מבחנים, בקומה 3.');
     const c = await api.ask('…', ['מה שאלו אותך בפעם הקודמת?', '(לא לדבר. לחזור על הגיליון בראש)'], 'אני');
     if (c === 0) await api.say('כמו ראיון עבודה. על עצמך, תחביבים, חברים. ובסוף שאלו כמה אני רוצה את התפקיד. אל תמציא/י, הם קולטים.');
-    api.setScene('קומה 6 · חדר ריאיון · 10:05', { ...INTERVIEWER, icon: '👩‍💼' });
+    api.setScene('קומה 6 · חדר ריאיון · 10:05', { ...INTERVIEWER, icon: '👩‍💼', art: 'noa' }, 'interview');
     await api.say(`היי, אני ${INTERVIEWER.name}. זה ריאיון קצר, לא מבחן. אני רק רוצה להכיר אותך. מה שנדבר נשאר בחדר.`);
     const scores = [];
     for (const item of INTERVIEW) {
@@ -238,7 +238,7 @@ async function interview(game) {
 async function security(game) {
   const { ui, state } = game;
   await ui.fact(FACTS.security.title, FACTS.security.points);
-  const honest = await roomScene(game, { place: 'קומה 6 · חדר קטן · 11:10', who: { name: 'רז', title: 'מתחקר ביטחוני', icon: '🕵️' } }, async (api) => {
+  const honest = await roomScene(game, { place: 'קומה 6 · חדר קטן · 11:10', bg: 'small-room', who: { name: 'רז', title: 'מתחקר ביטחוני', icon: '🕵️', art: 'raz' } }, async (api) => {
     await api.say('אני שואל כמה שאלות. אין פה תשובה נכונה, יש תשובה אמיתית. בסדר?');
     let ok = 0;
     for (const item of SECURITY) {

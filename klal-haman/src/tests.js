@@ -1,13 +1,10 @@
-import { showScreen, browserWindow, el, button, introCard, typeInto } from '../../pilot-path/shared/screens.js';
-import { fx } from '../../pilot-path/shared/fx.js';
-// The look of the test screens (mt-* classes) comes with the יום המא״ה tests.
-import '../../yom-hamaa/src/tests.js';
+import { el } from '../../pilot-path/shared/screens.js';
+import { runTestDay } from '../../pilot-path/shared/test-day.js';
 
 // The computer tests of the כלל חמ״ן day. The kinds of sections come from prep sites and testimonies (pair
 // comparison, number series, conclusions about a building's residents, analogies, an invented language for the
 // language tracks). The items are made up by the game every time; the real ones were never published.
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const shuffle = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
@@ -215,160 +212,28 @@ export const MODULES = [
   },
 ];
 
-/** One module against the clock. Resolves to { score, answered, total }. */
-function runModule(stage, mod, { count, seconds, practice }) {
-  return new Promise((resolve) => {
-    let i = 0;
-    let right = 0;
-    let answered = 0;
-    let left = seconds;
-    const head = el('div', 'mt-head');
-    const progress = el('span', '', '');
-    const clock = el('span', 'mt-clock', '');
-    head.append(el('b', '', practice ? `${mod.title} · תרגול` : mod.title), progress, clock);
-    const body = el('div', 'mt-item');
-    stage.append(head, body);
-    let done = false;
-    let buttons = [];
-    const onKey = (e) => {
-      const n = Number(e.key);
-      if (n >= 1 && n <= buttons.length) buttons[n - 1].click();
-    };
-    const finish = () => {
-      if (done) return;
-      done = true;
-      clearInterval(timer);
-      document.removeEventListener('keydown', onKey);
-      resolve({ score: right / count, answered, total: count });
-    };
-    const timer = setInterval(() => {
-      left--;
-      clock.textContent = `${Math.max(0, left)} שנ׳`;
-      clock.classList.toggle('low', left <= 10);
-      if (left <= 0) finish();
-    }, 1000);
-    clock.textContent = `${left} שנ׳`;
-    document.addEventListener('keydown', onKey);
-    const show = () => {
-      if (i >= count) return finish();
-      progress.textContent = `שאלה ${i + 1} מתוך ${count}`;
-      const item = mod.make();
-      if (import.meta.env.DEV) window.__khAnswer = item.answer; // for the test bot
-      body.innerHTML = '';
-      body.append(...item.prompt);
-      const grid = el('div', `mt-choices${item.big ? ' big' : ''}`);
-      buttons = item.choices.map((text, k) => {
-        const b = button('', 'mt-choice');
-        b.append(el('span', 'mt-key', String(k + 1)), el('span', 'mt-text', text));
-        b.addEventListener('click', () => {
-          if (done) return;
-          answered++;
-          const ok = text === item.answer;
-          if (ok) right++;
-          fx.click();
-          if (practice) {
-            b.classList.add(ok ? 'good' : 'bad');
-            if (!ok) buttons.find((x) => x.querySelector('.mt-text').textContent === item.answer)?.classList.add('good');
-            setTimeout(() => {
-              i++;
-              show();
-            }, 1100);
-          } else {
-            i++;
-            show();
-          }
-        });
-        grid.append(b);
-        return b;
-      });
-      body.append(grid);
-    };
-    show();
-  });
-}
-
 /**
  * The online test day in a browser window: log in, the explanation part, then the modules. `withLanguage` adds the
  * invented-language test. Resolves to { results: {id: {score, answered, total}}, practiced }.
  */
 export function runTests(game, { withLanguage = true } = {}) {
-  const list = MODULES.filter((m) => withLanguage || m.id !== 'language');
-  return showScreen(game, 'mt-screen', async (root, close) => {
-    const { body } = browserWindow(root, 'https://sorting.intelligence.idf.il/klal-haman');
-    const page = el('div', 'mt-login');
-    page.append(el('div', 'mt-logo kh-logo', 'חמ״ן'), el('h1', 'pp-title', 'מיון כלל חמ״ן · מקוון'), el('p', 'pp-sub', 'יש להישאר מול המצלמה לאורך כל המיון'));
-    const idOut = el('output', 'mt-input');
-    page.append(el('p', 'pp-sub', 'תעודת זהות'), idOut);
-    const go = button('כניסה');
-    go.disabled = true;
-    page.append(go);
-    body.append(page);
-    await wait(400);
-    await typeInto(idOut, '3290 …', { speed: 80, fx });
-    go.disabled = false;
-    go.focus();
-    await new Promise((r) => go.addEventListener('click', () => (fx.click(), r())));
-
+  return runTestDay(game, {
+    url: 'https://sorting.intelligence.idf.il/klal-haman',
+    logo: 'חמ״ן',
+    logoClass: 'kh-logo',
+    title: 'מיון כלל חמ״ן · מקוון',
+    sub: 'יש להישאר מול המצלמה לאורך כל המיון',
     // The explanation part (official: the day opens with it).
-    body.innerHTML = '';
-    const brief = el('div', 'mt-login kh-brief');
-    brief.append(el('div', 'mt-logo kh-logo', '▶'), el('h2', 'pp-title', 'חלק ההסברה'));
-    const lines = el('div', 'kh-brief-lines');
-    brief.append(lines);
-    body.append(brief);
-    for (const line of [
-      'קצינת מיון מחיל המודיעין: "בוקר טוב לכולם. היום אתם ממוינים למסלולי כלל חמ״ן."',
-      '"המבחנים ארוכים, ולא כולם מסיימים. זה בסדר. אם נתקעתם בשאלה, תמשיכו הלאה."',
-      '"אל תספרו לאף אחד על התוכן של המבחנים. גם זה חלק מהעבודה אצלנו."',
-    ]) {
-      const p = el('p', '', '');
-      lines.append(p);
-      await typeInto(p, line, { speed: 18, fx });
-      await wait(600);
-    }
-    const ok = button('הבנתי, להתחיל');
-    brief.append(ok);
-    await new Promise((r) => ok.addEventListener('click', () => (fx.click(), r())));
-
-    const results = {};
-    let practiced = 0;
-    for (const [index, mod] of list.entries()) {
-      for (;;) {
-        body.innerHTML = '';
-        const strip = el('div', 'ht-strip');
-        list.forEach((m, k) => {
-          const item = el('div', `ht-step${k < index ? ' done' : k === index ? ' on' : ''}`);
-          item.append(el('i', '', k < index ? '✓' : String(k + 1)), el('span', '', m.title));
-          strip.append(item);
-        });
-        body.append(strip);
-        const holder = el('div', 'ht-holder');
-        body.append(holder);
-        const choice = await introCard(holder, {
-          eyebrow: `פרק ${index + 1} מתוך ${list.length}`,
-          title: mod.title,
-          lines: mod.intro,
-          keys: [{ keys: ['1', '2', '3', '4'], text: 'בחירת תשובה (או לחיצה)' }],
-          note: 'השאלות נכתבו בשביל המשחק, לפי סוגי השאלות שאתרי הכנה ועדויות מתארים. במציאות המבחנים נמשכים שעות.',
-        });
-        holder.innerHTML = '';
-        const stage = el('div', 'mt-stage');
-        holder.append(stage);
-        if (choice === 'practice') {
-          practiced++;
-          await runModule(stage, mod, { count: 2, seconds: 90, practice: true });
-          continue;
-        }
-        results[mod.id] = await runModule(stage, mod, { count: mod.count, seconds: mod.seconds, practice: false });
-        fx.done();
-        break;
-      }
-    }
-    body.innerHTML = '';
-    const end = el('div', 'mt-login');
-    end.append(el('div', 'mt-logo good', '✓'), el('h2', 'pp-title', 'המבחנים נשלחו'), el('p', 'pp-sub', 'עכשיו השאלון האישי. בלי זמן לכל השאלון, אבל עם זמן לכל היגד.'));
-    body.append(end);
-    await wait(1800);
-    close({ results, practiced });
+    brief: {
+      title: 'חלק ההסברה',
+      lines: [
+        'קצינת מיון מחיל המודיעין: "בוקר טוב לכולם. היום אתם ממוינים למסלולי כלל חמ״ן."',
+        '"המבחנים ארוכים, ולא כולם מסיימים. זה בסדר. אם נתקעתם בשאלה, תמשיכו הלאה."',
+        '"אל תספרו לאף אחד על התוכן של המבחנים. גם זה חלק מהעבודה אצלנו."',
+      ],
+    },
+    modules: MODULES.filter((m) => withLanguage || m.id !== 'language'),
+    note: 'השאלות נכתבו בשביל המשחק, לפי סוגי השאלות שאתרי הכנה ועדויות מתארים. במציאות המבחנים נמשכים שעות.',
+    endSub: 'עכשיו השאלון האישי. בלי זמן לכל השאלון, אבל עם זמן לכל היגד.',
   });
 }

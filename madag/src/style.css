@@ -1,0 +1,158 @@
+/* מיון מדא״ג: on top of the shared game styles and the pilot-path screens. */
+
+body {
+  background: #0f1a12;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.md-screen {
+  background: radial-gradient(1200px 700px at 50% 15%, #1f4a2c 0%, #0c1610 72%);
+  overflow-y: auto;
+}
+
+.md-card {
+  display: grid;
+  gap: 12px;
+  width: min(820px, 100%);
+  margin: auto;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(8, 18, 12, 0.72);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(160, 220, 170, 0.18);
+}
+
+.md-card .bag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 8px;
+}
+
+.md-card .bag-item {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.md-card .bag-item.packed {
+  background: #2f6b3f;
+  color: #f2f7ee;
+}
+
+.md-icon {
+  font-size: 1.3rem;
+}
+
+/* The beep test. */
+.md-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e8f3ea;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-hud b {
+  color: #f2c94c;
+}
+
+.md-track {
+  position: relative;
+  height: 110px;
+  border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #3c7a3f 0 40px, #357239 40px 80px);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.md-line {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 5px;
+  background: #fafafa;
+  border-radius: 3px;
+}
+
+.md-line.a {
+  inset-inline-start: 4%;
+}
+
+.md-line.b {
+  inset-inline-end: 4%;
+}
+
+.md-runner {
+  position: absolute;
+  top: 32px;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+/* The emoji runs to the left; in RTL the first leg also goes left, so only the way back is mirrored. */
+.md-runner.back {
+  transform: scaleX(-1);
+}
+
+.md-meters {
+  position: absolute;
+  bottom: 6px;
+  inset-inline: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+}
+
+.md-bars {
+  display: grid;
+  gap: 6px;
+}
+
+.md-bar {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 8px;
+  color: #cfe3d3;
+}
+
+.md-bar span {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.md-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #7fd18b;
+  transition: width 0.1s linear;
+}
+
+.md-bar i.low {
+  background: #e0644f;
+}
+
+.md-warn {
+  min-height: 1.5em;
+  margin: 0;
+  color: #ffd27a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.md-step {
+  justify-self: center;
+  width: min(320px, 100%);
+  padding-block: 22px;
+  font-size: 1.4rem;
+  touch-action: manipulation;
+  user-select: none;
+}

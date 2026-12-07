@@ -1,0 +1,311 @@
+/* מיון מקצועות המחשב: on top of the shared game styles and the pilot-path screens (and the mt-* test look). */
+
+body {
+  background: #0b1320;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.tk-logo {
+  background: linear-gradient(140deg, #1f6f8b, #0d3550);
+  box-shadow: 0 10px 30px rgba(40, 140, 190, 0.45);
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+/* The WhatsApp group */
+
+.pp-screen.tk-chat-screen {
+  display: grid;
+  place-items: center;
+}
+
+.tk-phone {
+  width: min(380px, 100%);
+  max-height: min(680px, calc(100dvh - 32px));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 28px;
+  background: #0b141a;
+  box-shadow: 0 0 0 6px #1d262c, 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.tk-chat-head {
+  display: grid;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #1f2c33;
+  color: #e9edef;
+}
+
+.tk-chat-head small {
+  color: #8696a0;
+}
+
+.tk-chat {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 300px;
+  padding: 6px;
+  background: #0b141a;
+}
+
+.tk-bubble {
+  justify-self: start;
+  max-width: 88%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #202c33;
+  color: #e9edef;
+  animation: pp-fade 0.3s ease both;
+}
+
+.tk-bubble.admin {
+  background: #005c4b;
+}
+
+.tk-bubble small {
+  color: #53bdeb;
+  font-weight: 700;
+}
+
+.tk-bubble p {
+  margin: 2px 0 0;
+  line-height: 1.45;
+}
+
+/* Identity check */
+
+.tk-cam {
+  position: relative;
+  width: min(320px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, #3a4b5e, #121a26);
+  overflow: hidden;
+}
+
+.tk-cam-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+}
+
+.tk-cam-id {
+  position: absolute;
+  inset: 25% 20% auto auto;
+  font-size: 4rem;
+  animation: pp-fade 0.3s ease both;
+}
+
+.tk-cam-rec {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  color: #ff6b6b;
+  font: 700 0.8rem ui-monospace, Menlo, monospace;
+}
+
+.tk-ok {
+  width: 56px;
+  height: 56px;
+  font-size: 1.8rem;
+}
+
+/* Roles */
+
+.tk-roles-page {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tk-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.tk-role {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  min-height: 120px;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #1b2740;
+  color: #e8eefc;
+  font: 500 0.9rem 'Heebo', sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(160, 190, 255, 0.2);
+}
+
+.tk-role b {
+  font-size: 1.05rem;
+}
+
+.tk-role.open {
+  cursor: default;
+  background: #18324f;
+  box-shadow: inset 0 0 0 2px #4ea1ff;
+}
+
+.tk-role ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  text-align: start;
+  line-height: 1.45;
+}
+
+.tk-role-icon {
+  font-size: 2rem;
+}
+
+.tk-role-hint {
+  color: #9fd0ff;
+}
+
+.tk-src {
+  color: #8aa0bf;
+  font-size: 0.75rem;
+}
+
+/* Tests */
+
+.tk-sheet {
+  width: min(720px, 100%);
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #f4efe0;
+  color: #2a2d1d;
+  font-size: 0.85rem;
+}
+
+.tk-sheet dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  margin: 6px 0 0;
+}
+
+.tk-sheet dt {
+  font: 700 0.85rem ui-monospace, Menlo, monospace;
+}
+
+.tk-sheet dd {
+  margin: 0;
+}
+
+.tk-code {
+  width: min(420px, 100%);
+  margin: 0;
+  padding: 10px 14px 10px 10px;
+  padding-inline-start: 38px;
+  border-radius: 12px;
+  background: #050a14;
+  color: #b8f7c8;
+  font: 700 1.05rem ui-monospace, Menlo, monospace;
+  line-height: 1.7;
+  box-shadow: inset 0 0 0 1px rgba(91, 224, 168, 0.3);
+}
+
+.tk-code li::marker {
+  color: #5d7290;
+}
+
+.tk-code li.in {
+  padding-inline-start: 28px;
+}
+
+.tk-pre {
+  width: min(420px, 100%);
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #050a14;
+  color: #b8f7c8;
+  font: 600 1rem ui-monospace, Menlo, monospace;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.tk-bin {
+  display: grid;
+  gap: 6px;
+  direction: ltr;
+  color: #fff;
+  font: 700 1.4rem ui-monospace, Menlo, monospace;
+  letter-spacing: 0.15em;
+  white-space: pre;
+}
+
+.tk-bin .q {
+  color: #9fd0ff;
+}
+
+.tk-article {
+  width: min(680px, 100%);
+  max-height: 34vh;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f4efe0;
+  color: #2a2d1d;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.tk-article p {
+  margin: 6px 0 0;
+}
+
+.tk-pic {
+  font-size: 3.4rem;
+  letter-spacing: 0.2em;
+}
+
+.tk-en,
+.mt-stage .tk-en + .mt-choices .mt-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.tk-en-text {
+  width: min(620px, 100%);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #1b2740;
+  color: #eef3ff;
+  line-height: 1.55;
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .tk-code,
+  .tk-pre {
+    font-size: 0.9rem;
+  }
+  .tk-bin {
+    font-size: 1.1rem;
+  }
+}

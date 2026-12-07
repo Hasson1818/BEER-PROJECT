@@ -79,6 +79,18 @@ export const ACHIEVEMENTS = [
   { id: 'haman-placed', group: 'klal-haman', icon: '🗝️', title: 'שובצת במודיעין', desc: 'קיבלת שיבוץ למסלול בחיל המודיעין.', points: 4 },
   { id: 'haman-honest', group: 'klal-haman', icon: '🧾', title: 'אין מה להסתיר', desc: 'שאלון עקבי ותחקיר ביטחוני עם אמת בלבד.', points: 2 },
   { id: 'haman-language', group: 'klal-haman', icon: '🔤', title: 'בלשן/ית', desc: 'הצלחת 80% ומעלה במבחן השפה המומצאת.', points: 2 },
+
+  { id: 'tikshuv-done', group: 'tikshuv', icon: '💻', title: 'יום המבחנים', desc: 'סיימת את מיון מקצועות המחשב וקיבלת תשובה.', points: 5 },
+  { id: 'tikshuv-placed', group: 'tikshuv', icon: '🖧', title: 'שובצת בתקשוב', desc: 'קיבלת שיבוץ לאחד ממקצועות המחשב.', points: 4 },
+  { id: 'tikshuv-tracer', group: 'tikshuv', icon: '🔍', title: 'מריץ/ה בראש', desc: 'הצלחת 80% ומעלה בשפת התכנות המומצאת.', points: 2 },
+
+  { id: 'dover-done', group: 'dover', icon: '📰', title: 'מיוני דובר צה״ל', desc: 'הגעת לסוף מיון הדוברות והמידע.', points: 5 },
+  { id: 'dover-placed', group: 'dover', icon: '🎙️', title: 'עיתונאי/ת צבאי/ת', desc: 'נמצאת מתאים/ה למערך הדוברות והמידע.', points: 4 },
+  { id: 'dover-knowledge', group: 'dover', icon: '🗞️', title: 'קורא/ת עיתונים', desc: 'כל התשובות נכונות במבחן הידע בריאיון.', points: 2 },
+
+  { id: 'madag-done', group: 'madag', icon: '🏃', title: 'יום בווינגייט', desc: 'סיימת את יום מיון מדא״ג וקיבלת תשובה.', points: 5 },
+  { id: 'madag-placed', group: 'madag', icon: '🏋️', title: 'מדא״ג', desc: 'עברת את מיון מדריכי הכושר הקרבי.', points: 4 },
+  { id: 'madag-beep', group: 'madag', icon: '📈', title: 'עוד מקצה', desc: 'רצת 12 מקצים ומעלה מעבר לרף בביפ.', points: 2 },
   { id: 'yechatiyot-flagged', group: 'yechatiyot', icon: '🔖', title: 'מאותר', desc: 'הגעת לגיבוש עם סימון מגיבוש הצנחנים.', points: 1 },
 
   { id: 'gibbush-done', group: 'gibbush-tayis', icon: '✈️', title: 'חמישה ימים בחצרים', desc: 'סיימת את גיבוש הטיס.', points: 6 },

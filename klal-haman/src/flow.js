@@ -5,7 +5,8 @@ import { loadResults, saveResults } from '../../shared/save.js';
 import { unlock } from '../../shared/achievements.js';
 import { FACTS, SMS_INVITE, PREP_ITEMS, TRACKS, INTERVIEW, SECURITY, INTERVIEWER, INTERESTS } from './content.js';
 import { runTests, LANG } from './tests.js';
-import { questionnaire, roomScene } from './screens.js';
+import { questionnaire } from './screens.js';
+import { roomScene } from '../../pilot-path/shared/room-scene.js';
 
 // מיון כלל חמ״ן:
 //   invite (an SMS four days before, who is invited) → morning (get the room ready) → tests (online: the explanation,
@@ -194,15 +195,15 @@ async function interview(game) {
   await ui.interlude('יום ד׳. רכבת לתל אביב, ואז אוטובוס…', 2000);
   const track = TRACKS[state.track ?? trackFor(state)];
   const interest = INTERESTS.find((i) => i.id === state.interest);
-  const result = await roomScene(game, { place: 'מתקן רמות · כניסה · 09:40', bg: 'entrance', who: { name: 'שומר', title: 'בכניסה', icon: '💂', art: 'guard' } }, async (api) => {
+  const result = await roomScene(game, { place: 'מתקן רמות · כניסה · 09:40', bg: 'kh-entrance', who: { name: 'שומר', title: 'בכניסה', icon: '💂', art: 'kh-guard' } }, async (api) => {
     await api.say('בוקר טוב. תעודה? לאן?');
     await api.ask('…', ['ריאיון מקצועי, מיוני חמ״ן. קומה 6.'], 'אני');
     await api.say('מעלית משמאל. טלפונים נשארים בתיק, כבויים.');
-    api.setScene('קומה 6 · מסדרון המתנה · 09:55', { name: 'מועמדת', title: 'מחכה גם היא', icon: '🧑‍🎓', art: 'candidate' }, 'corridor');
+    api.setScene('קומה 6 · מסדרון המתנה · 09:55', { name: 'מועמדת', title: 'מחכה גם היא', icon: '🧑‍🎓', art: 'kh-candidate' }, 'kh-corridor');
     await api.say('גם את/ה לריאיון? אני כבר פעם שנייה פה. בפעם הראשונה עשיתי פה מבחנים, בקומה 3.');
     const c = await api.ask('…', ['מה שאלו אותך בפעם הקודמת?', '(לא לדבר. לחזור על הגיליון בראש)'], 'אני');
     if (c === 0) await api.say('כמו ראיון עבודה. על עצמך, תחביבים, חברים. ובסוף שאלו כמה אני רוצה את התפקיד. אל תמציא/י, הם קולטים.');
-    api.setScene('קומה 6 · חדר ריאיון · 10:05', { ...INTERVIEWER, icon: '👩‍💼', art: 'noa' }, 'interview');
+    api.setScene('קומה 6 · חדר ריאיון · 10:05', { ...INTERVIEWER, icon: '👩‍💼', art: 'kh-noa' }, 'kh-interview');
     await api.say(`היי, אני ${INTERVIEWER.name}. זה ריאיון קצר, לא מבחן. אני רק רוצה להכיר אותך. מה שנדבר נשאר בחדר.`);
     const scores = [];
     for (const item of INTERVIEW) {
@@ -238,7 +239,7 @@ async function interview(game) {
 async function security(game) {
   const { ui, state } = game;
   await ui.fact(FACTS.security.title, FACTS.security.points);
-  const honest = await roomScene(game, { place: 'קומה 6 · חדר קטן · 11:10', bg: 'small-room', who: { name: 'רז', title: 'מתחקר ביטחוני', icon: '🕵️', art: 'raz' } }, async (api) => {
+  const honest = await roomScene(game, { place: 'קומה 6 · חדר קטן · 11:10', bg: 'kh-small-room', who: { name: 'רז', title: 'מתחקר ביטחוני', icon: '🕵️', art: 'kh-raz' } }, async (api) => {
     await api.say('אני שואל כמה שאלות. אין פה תשובה נכונה, יש תשובה אמיתית. בסדר?');
     let ok = 0;
     for (const item of SECURITY) {

@@ -192,7 +192,7 @@ const TURNS = [
   { text: 'חצי סיבוב', d: 2, icon: '⟳ ½' },
 ];
 
-function spatialTurns() {
+export function spatialTurns() {
   const start = rand(0, 3);
   const steps = Array.from({ length: rand(3, 5) }, () => pick(TURNS));
   const end = (((start + steps.reduce((a, s) => a + s.d, 0)) % 4) + 4) % 4;
@@ -209,7 +209,7 @@ function spatialTurns() {
   };
 }
 
-function spatialCount() {
+export function spatialCount() {
   // A path on a grid; count how many times it turns.
   const moves = [];
   let dir = rand(0, 3);

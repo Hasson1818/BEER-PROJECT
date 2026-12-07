@@ -1,0 +1,129 @@
+/* Full-screen room scenes (roomScene in room-scene.js): a backdrop, a person and a dialogue box. First made for
+   the rooms at "מתקן רמות" in מיון כלל חמ״ן. */
+
+.pp-screen.kh-room-screen {
+  display: grid;
+  place-items: stretch;
+  place-content: stretch;
+  padding: 0;
+}
+
+.kh-room {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 18px;
+  background:
+    linear-gradient(180deg, rgba(10, 16, 28, 0.2), rgba(10, 16, 28, 0.85)),
+    repeating-linear-gradient(90deg, #cfd6dc 0 120px, #c3cbd2 120px 122px),
+    #cfd6dc;
+  background-size: cover;
+  background-position: center;
+}
+
+.kh-room.kh-enter {
+  animation: kh-enter 0.5s ease;
+}
+
+@keyframes kh-enter {
+  from {
+    opacity: 0.2;
+  }
+}
+
+.kh-face.has-art {
+  width: 180px;
+  height: 180px;
+  background: #b9b2a0 center 25% / cover no-repeat;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.kh-place {
+  justify-self: start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 16, 28, 0.75);
+  color: #f2c94c;
+  font-weight: 800;
+}
+
+.kh-person {
+  align-self: end;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.kh-face {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6f2e6, #b9b2a0);
+  font-size: 4.6rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.kh-who {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(10, 16, 28, 0.8);
+  color: #fff;
+  font-weight: 700;
+}
+
+.kh-dialogue {
+  width: min(820px, 100%);
+  justify-self: center;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(14, 22, 38, 0.94);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.kh-speaker {
+  color: #f2c94c;
+  font-weight: 800;
+}
+
+.kh-text {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.kh-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.kh-next {
+  justify-self: end;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #4ea1ff;
+  color: #06142c;
+  font: 800 1rem 'Heebo', sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .kh-face {
+    width: 96px;
+    height: 96px;
+    font-size: 3rem;
+  }
+  .kh-face.has-art {
+    width: 120px;
+    height: 120px;
+  }
+}

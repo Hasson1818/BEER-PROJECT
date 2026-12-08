@@ -1,12 +1,16 @@
 # Builds the BEER-PROJECT close-up character in Blender: a low-poly soldier/candidate with a 10-bone rig,
 # saves shared/engine/assets/character.blend and exports shared/engine/assets/character.json (read by
-# shared/engine/detail.js). Run it from Blender's Scripting tab (change REPO below to your clone).
+# shared/engine/detail.js). Run it from Blender's Scripting tab, with this file opened from the repo.
+# The .blend it saves stays on your computer (it is not in the repo: Blender writes local folder paths into it).
 # Coordinates below are the game's (three.js: x right, y up, face looks along +z, feet at y=0).
 # They are converted to Blender's (Z up, face toward -Y) when the mesh is created.
 import bpy, bmesh, math, json, os
 from mathutils import Vector, Matrix, Euler
 
-REPO = r"PATH/TO/BEER-PROJECT"
+# The repo root: the BEER_PROJECT_REPO environment variable if set, otherwise two folders above this file.
+REPO = os.environ.get("BEER_PROJECT_REPO") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+if not os.path.isdir(os.path.join(REPO, "shared", "engine", "assets")):
+    raise SystemExit("Could not find the repo. Set BEER_PROJECT_REPO to your clone of BEER-PROJECT.")
 OUT_JSON = os.path.join(REPO, "shared", "engine", "assets", "character.json")
 OUT_BLEND = os.path.join(REPO, "shared", "engine", "assets", "character.blend")
 

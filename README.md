@@ -67,8 +67,8 @@ npm run dev
 הדמויות מצוירות מצורות פשוטות כדי שהמשחק יישאר קל בטלפון. את הדמויות הכי קרובות למצלמה (עד 12 במחשב, 8 בטלפון) מחליף מודל מפורט עם שלד, שנעשה בבלנדר: גוף מעוצב, פנים, ידיים, מגפיים, חגורה, כיסים וצווארון. הוא מונע מאותם מפרקים כמו הדמות הפשוטה, אז כל התנוחות והאנימציות עובדות בשניהם.
 
 - הקוד: [`shared/engine/detail.js`](shared/engine/detail.js)
-- קובץ הבלנדר לעריכה: [`shared/engine/assets/character.blend`](shared/engine/assets/character.blend)
-- הסקריפט שבונה אותו ומייצא את `character.json`: [`tools/blender/build_character.py`](tools/blender/build_character.py)
+- הסקריפט שבונה את המודל בבלנדר ומייצא את `character.json`: [`tools/blender/build_character.py`](tools/blender/build_character.py)
+- קובץ הבלנדר לעריכה (`character.blend`) נוצר מהסקריפט ונשמר רק במחשב שלך. הוא לא במאגר, כי בלנדר שומר בתוכו נתיבים מקומיים.
 
 ## התקדמות והישגים
 

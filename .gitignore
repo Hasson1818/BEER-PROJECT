@@ -1,3 +1,8 @@
 node_modules/
 dist/
 *.blend1
+# Blender files keep local folder paths inside them, so they stay on your computer.
+*.blend
+# Local notes and media that are not part of the game.
+project-summary-he.md
+/*.mp4

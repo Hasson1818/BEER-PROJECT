@@ -144,6 +144,10 @@ export const ACHIEVEMENTS = [
   { id: 'atuda-in', group: 'atuda', icon: '🎓', title: 'קודם תואר', desc: 'התקבלת לאחת מתוכניות העילית של העתודה.', points: 4 },
   { id: 'atuda-three', group: 'atuda', icon: '🗝️', title: 'שלוש דלתות', desc: 'ניסית שלוש תוכניות שונות בעתודה.', points: 2 },
 
+  { id: 'tzameret-done', group: 'tzameret', icon: '🩺', title: 'עד ועדת הקבלה', desc: 'הגעת לסוף מיון צמרת וקיבלת תשובה.', points: 5 },
+  { id: 'tzameret-accepted', group: 'tzameret', icon: '🎓', title: 'התקבלת לצמרת', desc: 'עברת את התחנות, את הסף של ספטמבר ואת המיון הצבאי.', points: 4 },
+  { id: 'tzameret-listen', group: 'tzameret', icon: '👂', title: 'עד סוף המשפט', desc: 'שש דלתות, ולא קטעת אף אחד באמצע.', points: 2 },
+
   { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
   { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
   { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },

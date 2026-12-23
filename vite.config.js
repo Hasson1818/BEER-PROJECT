@@ -47,6 +47,7 @@ export default defineConfig({
         tzameret: page('./tzameret/index.html'),
         nayad: page('./nayad/index.html'),
         avchon: page('./avchon/index.html'),
+        hasrata: page('./hasrata/index.html'),
         bakum: page('./bakum/index.html'),
         calculator: page('./calculator/index.html'),
         interviewWeek: page('./interview-week/index.html'),

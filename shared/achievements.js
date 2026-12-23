@@ -156,6 +156,10 @@ export const ACHIEVEMENTS = [
   { id: 'avchon-placed', group: 'avchon', icon: '👂', title: 'אוזן קשבת', desc: 'התקבלת למערך הפסיכוטכני, עם הערכה שנשענת על מה ששמעת.', points: 4 },
   { id: 'avchon-gentle', group: 'avchon', icon: '🤫', title: 'בעדינות', desc: 'שאלת את ליאור על הסתירה בסיפור שלו בעדינות, ובלי אף שאלה שיפוטית.', points: 2 },
 
+  { id: 'hasrata-done', group: 'hasrata', icon: '🎞️', title: 'התיק נשלח', desc: 'הגעת לסוף המיון להסרטה או לתיעוד המבצעי.', points: 5 },
+  { id: 'hasrata-in', group: 'hasrata', icon: '📷', title: 'יש לך עין', desc: 'התקבלת ליחידות ההסרטה או לתיעוד המבצעי.', points: 4 },
+  { id: 'hasrata-why', group: 'hasrata', icon: '🎯', title: 'לא כי זה יפה', desc: 'נתת לוועדת ההסרטה סיבה טובה לכל שאלה.', points: 2 },
+
   { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
   { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
   { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },

@@ -1,0 +1,646 @@
+/* מיון פסגות: on top of the shared game styles and the pilot-path screens. Everything here is prefixed ps-. */
+
+body {
+  background: #0c1424;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.ctp-tag {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1f3b73;
+}
+
+/* ---------- Full-screen cards ---------- */
+
+.ps-screen {
+  background: radial-gradient(1200px 700px at 50% 15%, #1d3358 0%, #0b1322 72%);
+  overflow-y: auto;
+  align-items: flex-start;
+}
+
+.ps-card {
+  display: grid;
+  gap: 12px;
+  width: min(820px, 100%);
+  margin: auto;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(8, 14, 28, 0.78);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(160, 190, 255, 0.18);
+}
+
+.ps-card .pp-title,
+.ps-page .pp-title {
+  margin: 0;
+}
+
+.ps-page {
+  display: grid;
+  gap: 10px;
+  width: min(860px, 100%);
+  margin: 0 auto;
+}
+
+.ps-page .pp-sub {
+  margin: 0;
+}
+
+.ps-center {
+  text-align: center;
+}
+
+.ps-left {
+  text-align: start;
+}
+
+.ps-choose .mt-choice {
+  flex-wrap: wrap;
+  text-align: start;
+}
+
+.ps-choose .mt-text {
+  text-align: start;
+}
+
+.ps-choose .td-sub {
+  text-align: start;
+  padding-inline-start: 36px;
+}
+
+.mt-logo.ps-x {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a, #a3271f);
+  font-size: 2.4rem;
+}
+
+/* ---------- The year strip ---------- */
+
+.ps-timeline {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #101b30;
+  color: #dfe8fb;
+  box-shadow: inset 0 0 0 1px rgba(160, 190, 255, 0.2);
+}
+
+.ps-tl-row {
+  font-size: 0.72rem;
+  color: #9fb3d6;
+}
+
+.ps-tl-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.ps-tl-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 30px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b9c8e6;
+}
+
+.ps-tl-cell.past {
+  opacity: 0.45;
+}
+
+.ps-tl-cell.event::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2c94c;
+}
+
+.ps-tl-cell.deadline {
+  box-shadow: inset 0 0 0 2px #ff7b6b;
+}
+
+.ps-tl-cell.now {
+  background: #4ea1ff;
+  color: #06142c;
+  opacity: 1;
+}
+
+.ps-tl-caption {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f2c94c;
+}
+
+/* ---------- The status on the phone ---------- */
+
+.ps-phone .phone-screen {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.ps-phone .phone-time {
+  margin-bottom: 0;
+}
+
+.ps-app-head {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #1f3b73;
+  color: #fff;
+}
+
+.ps-app-head small {
+  color: #b9c8e6;
+  font-size: 0.72rem;
+}
+
+.ps-status {
+  border-inline-start: 5px solid #9aa3b5;
+}
+
+.ps-status.good {
+  border-inline-start-color: #17895f;
+}
+
+.ps-status.bad {
+  border-inline-start-color: #a3271f;
+}
+
+.ps-phone .actions {
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+/* The results phone has three buttons: let them wrap with a gap instead of touching. */
+.phone .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- The psychometric booklet ---------- */
+
+.ps-exam {
+  align-items: stretch;
+}
+
+.ps-booklet {
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, 100%);
+  max-height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #131f36;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(160, 190, 255, 0.18);
+  margin: 0 auto;
+}
+
+.ps-book-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 10px 16px;
+  background: #f1ead6;
+  color: #23262e;
+  font-size: 0.88rem;
+}
+
+.ps-book-head span {
+  color: #5a5a4a;
+  font-weight: 700;
+}
+
+.ps-book-body {
+  flex: 1;
+  min-height: 0;
+  padding: clamp(12px, 2.4vw, 26px);
+  overflow: auto;
+}
+
+.ps-pair {
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: #24406b;
+  color: #fff;
+  font: 800 1.3rem 'Heebo', sans-serif;
+}
+
+.ps-ltr-nums {
+  unicode-bidi: plaintext;
+}
+
+.ps-en,
+.ps-en + .mt-choices .mt-text {
+  direction: ltr;
+}
+
+/* ---------- The atuda form ---------- */
+
+.ps-form-head .pp-title {
+  margin: 0;
+}
+
+.ps-deadline {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cfe0ff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ps-deadline.live {
+  background: rgba(255, 200, 87, 0.12);
+  color: #ffd27a;
+}
+
+.ps-deadline.low {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ff9b8f;
+  animation: ps-blink 1s steps(2, end) infinite;
+}
+
+@keyframes ps-blink {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.ps-form {
+  display: grid;
+  gap: 10px;
+  width: min(760px, 100%);
+  margin: 0 auto;
+}
+
+.ps-form .mt-stage {
+  width: 100%;
+}
+
+.ps-official {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(76, 210, 154, 0.12);
+  color: #bff0da;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ps-tip {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(78, 161, 255, 0.14);
+  color: #e4ecfb;
+}
+
+.ps-tip p {
+  margin: 0;
+}
+
+.ps-q {
+  margin: 6px 0 0;
+  color: #fff;
+  font-weight: 700;
+}
+
+.ps-docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+}
+
+.ps-form .bag-item:not(.mt-choice),
+.ps-card .bag-item:not(.mt-choice) {
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.ps-form .bag-item.packed,
+.ps-card .bag-item.packed {
+  background: #2f6d5c;
+  color: #f2f7ee;
+}
+
+/* The ranking list: dark choice buttons (they are also .bag-item, which is light in the shared styles). */
+.ps-form .td-rank .mt-choice.bag-item {
+  background: #1b2740;
+  color: #e8eefc;
+  box-shadow: inset 0 0 0 1px rgba(160, 190, 255, 0.2);
+}
+
+.ps-form .td-rank .mt-choice.bag-item.kh-on {
+  background: #2f6d5c;
+  box-shadow: inset 0 0 0 2px #5be0a8;
+}
+
+.ps-msg {
+  min-height: 1.4em;
+  margin: 0;
+  color: #ffd27a;
+  font-weight: 700;
+}
+
+.ps-spinner {
+  justify-self: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #4ea1ff;
+  animation: ps-spin 0.8s linear infinite;
+}
+
+@keyframes ps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- The committee room, without you ---------- */
+
+.ps-scene {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px 10px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a3a55 0%, #1b2740 100%);
+}
+
+.ps-members {
+  display: flex;
+  gap: clamp(14px, 5vw, 40px);
+  font-size: 2.2rem;
+  filter: grayscale(1) brightness(0.8);
+}
+
+.ps-table {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: min(460px, 100%);
+  padding: 10px;
+  border-radius: 10px;
+  background: #7a5233;
+  box-shadow: 0 6px 0 #5a3a22;
+  font-size: 1.3rem;
+}
+
+.ps-chair {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin-top: 6px;
+  color: #cfd9ee;
+  text-align: center;
+}
+
+.ps-chair-icon {
+  font-size: 2.2rem;
+  opacity: 0.85;
+}
+
+.ps-checks {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ps-checks li {
+  display: grid;
+  grid-template-columns: 1fr auto 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4ecfb;
+  animation: pp-fade 0.3s ease both;
+}
+
+.ps-checks li i {
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ps-checks li.ok i {
+  color: #5be0a8;
+}
+
+.ps-checks li.no {
+  background: rgba(255, 107, 107, 0.14);
+}
+
+.ps-checks li.no i {
+  color: #ff7b6b;
+}
+
+.ps-meter {
+  display: grid;
+  gap: 6px;
+}
+
+.ps-meter-label {
+  margin: 0;
+  color: #e4ecfb;
+  font-weight: 700;
+}
+
+.ps-meter-bar {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: visible;
+}
+
+.ps-meter-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #17895f, #5be0a8);
+  transition: width 1.4s ease;
+}
+
+.ps-meter-bar i.low {
+  background: linear-gradient(90deg, #a3271f, #ff8a7a);
+}
+
+.ps-meter-mark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 3px;
+  border-radius: 2px;
+  background: #f2c94c;
+  transform: translateX(50%);
+}
+
+.ps-stamp {
+  justify-self: center;
+  padding: 6px 22px;
+  border: 4px solid currentColor;
+  border-radius: 10px;
+  font: 400 1.6rem 'Secular One', 'Heebo', sans-serif;
+  transform: rotate(-4deg);
+  animation: ps-stamp 0.35s ease both;
+}
+
+.ps-stamp.ok {
+  color: #5be0a8;
+}
+
+.ps-stamp.no {
+  color: #ff7b6b;
+}
+
+@keyframes ps-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.6);
+  }
+}
+
+/* ---------- The university letter ---------- */
+
+.ps-letter {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f4f1e8;
+  color: #23262e;
+  line-height: 1.5;
+}
+
+.ps-letter p {
+  margin: 0;
+}
+
+.ps-letter small {
+  color: #6a6a5a;
+}
+
+/* ---------- The enlistment day ---------- */
+
+.ps-card .bag-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+}
+
+.ps-icon {
+  font-size: 1.3rem;
+}
+
+.ps-stations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: st;
+}
+
+.ps-stations li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9fb3d6;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.ps-stations li.on {
+  background: #4ea1ff;
+  color: #06142c;
+}
+
+.ps-stations li.done {
+  background: rgba(91, 224, 168, 0.16);
+  color: #bff0da;
+}
+
+.ps-st-icon {
+  font-size: 1.2rem;
+}
+
+.ps-st-line {
+  min-height: 3em;
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.ps-st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-st-actions .kh-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .ps-members {
+    font-size: 1.7rem;
+  }
+  .ps-checks li {
+    grid-template-columns: 1fr auto 22px;
+    font-size: 0.88rem;
+  }
+  .ps-tl-cell {
+    min-height: 26px;
+    font-size: 0.66rem;
+  }
+  .ps-stamp {
+    font-size: 1.3rem;
+  }
+}
+
+/* On touch screens the shared mute button sits at the top-left, over the text and buttons of the full-screen
+   pages. Hide it while such a page is open; it is back (and M still works) as soon as you are in the room. */
+@media (pointer: coarse) {
+  body:has(.pp-screen) #mute-button,
+  body:has(#panel-layer:not([hidden])) #mute-button {
+    display: none;
+  }
+}

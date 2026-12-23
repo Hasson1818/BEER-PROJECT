@@ -47,7 +47,7 @@ async function arrive(game) {
   if (state.women) {
     await ui.fact('יום שדה ללוחמות', [
       'חדשות (Davar, 07.2024): ימי שדה ללוחמות ל־669 ולמטכ״ל. בנובמבר 2023 הגיעו 141 ועברו 6, בינואר 2024 הגיעו 567 ועברו 17.',
-      'לפי צה״ל (mako, 06.2023), הקריטריונים זהים לאלה של הבנים. לפי אתרי הכנה, גם יהל״ם ממיין ביום הזה.',
+      'לפי צה״ל (mako, 06.2023), הקריטריונים זהים לאלה של הבנים. רשמי (אתר מתגייסים, 08.2026): מי שסיימה ולא עברה יכולה להתמיין ליחידות כמו 504 ויהל״ם.',
       'במשחק זה אותו יום סיירות, עם אותם אקטים. הטקסטים בשלב הזה כתובים בלשון זכר, כי הוא נכתב קודם לשלב הלוחמות.',
     ]);
   }
@@ -359,7 +359,7 @@ async function results(game) {
     if ((state.map ?? 0) >= 0.9) unlock('map-master');
   }
   game.save('results');
-  await ui.interlude('יום 3 · אחר הצהריים. הטלפון רוטט…', 2200);
+  await ui.interlude('למחרת בערב. הטלפון רוטט…', 2200);
   const toUnit = outcome.title.includes('היחידה') && !state.failedRun;
   const toNavy = outcome.title.includes('חובלים') && !state.failedRun;
   const toShayetet = outcome.title.includes('שייטת') && !state.failedRun;

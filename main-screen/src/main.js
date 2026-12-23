@@ -5,17 +5,20 @@ import { ACHIEVEMENTS, STAGES, unlocked, progress, syncFromResults } from '../..
 // Illustrated thumbnails (shared/art/stage-<id>.webp) go on every stage card, before the picker copies them.
 const STAGE_ART = import.meta.glob('../../shared/art/stage-*.webp', { eager: true, query: '?url', import: 'default' });
 for (const a of document.querySelectorAll('#stage-pool .stage')) {
+  // Two-letter codes (2·תל) need a smaller font to stay inside the round badge.
+  const number = a.querySelector('.stage-number');
+  number.classList.toggle('long', number.textContent.trim().length > 3);
   const url = STAGE_ART[`../../shared/art/stage-${a.getAttribute('href').split('/')[1]}.webp`];
   if (!url) continue;
   const thumb = document.createElement('span');
   thumb.className = 'stage-thumb';
   thumb.style.backgroundImage = `url("${url}")`;
-  thumb.append(a.querySelector('.stage-number'));
+  thumb.append(number);
   a.prepend(thumb);
 }
 
 // Each stage has its own page; the save remembers which one you were in.
-const STAGE_PAGES = { 'tzav-rishon': '../tzav-rishon/', 'yom-sayarot': '../yom-sayarot/', 'gibbush-tayis': '../gibbush-tayis/', 'gibbush-matkal': '../gibbush-matkal/', draft: '../draft/', naval: '../naval/', shayetet: '../shayetet/', tzanhanim: '../tzanhanim/', yechatiyot: '../yechatiyot/', lochamot: '../lochamot/', oketz: '../oketz/', 'interview-week': '../interview-week/' };
+const STAGE_PAGES = { 'tzav-rishon': '../tzav-rishon/', 'yom-sayarot': '../yom-sayarot/', 'gibbush-tayis': '../gibbush-tayis/', 'gibbush-matkal': '../gibbush-matkal/', draft: '../draft/', naval: '../naval/', shayetet: '../shayetet/', tzanhanim: '../tzanhanim/', yechatiyot: '../yechatiyot/', lochamot: '../lochamot/', oketz: '../oketz/', 'interview-week': '../interview-week/', yahalom: '../yahalom/', 'lochem-yami': '../lochem-yami/', bakum: '../bakum/' };
 
 const save = loadSave();
 if (save) {
@@ -33,11 +36,11 @@ const view = document.getElementById('stage-view');
 // views are built from copies of them. Groups without stages yet say so and point at the calculator.
 const GROUP_INFO = {
   combat: { title: 'קרבי', rows: ['סיירות וקומנדו', 'חי״ר וחטיבות', 'לוחמות', 'חיל הים', 'חיל האוויר'] },
-  support: { title: 'תומך לחימה', rows: ['הדרכה וכושר'] },
-  noncombat: { title: 'לא קרבי · מודיעין, תקשוב, סייבר ועוד', rows: ['מודיעין', 'תקשוב וסייבר', 'תקשורת'] },
+  support: { title: 'תומך לחימה', rows: ['הדרכה וכושר', 'בקרה ותעופה', 'יחידות מיוחדות', 'משטרה צבאית'] },
+  noncombat: { title: 'לא קרבי · מודיעין, תקשוב, סייבר ועוד', rows: ['מודיעין', 'תוכניות מצוינות', 'תקשוב וסייבר', 'תקשורת'] },
 };
 // Rows follow the order of the journey, not the order of the links in the page.
-const ORDER = ['tzav-rishon', 'yom-hamaa', 'lochamot', 'yom-sayarot', 'gibbush-matkal', 'draft', 'oketz', 'tzanhanim', 'yechatiyot', 'naval', 'shayetet', 'gibbush-tayis', 'pilot-path', 'interview-week', 'madag', 'klal-haman', 'tikshuv', 'dover'];
+const ORDER = ['tzav-rishon', 'yom-hamaa', 'lochamot', 'yom-sayarot', 'gibbush-matkal', 'draft', 'oketz', 'yahalom', 'tzanhanim', 'yechatiyot', 'madatz', 'naval', 'shayetet', 'lochem-yami', 'gibbush-tayis', 'pilot-path', 'interview-week', 'bakum', 'madag', 'teufa', 'argaman', 'metzah', 'klal-haman', 'talpiot', 'havatzalot', 'psagot', 'tikshuv', 'dover'];
 const stageId = (a) => a.getAttribute('href').split('/')[1];
 const poolStages = (group) => [...pool.querySelectorAll(`.stage[data-group="${group}"]`)].sort((x, y) => ORDER.indexOf(stageId(x)) - ORDER.indexOf(stageId(y)));
 
@@ -123,7 +126,7 @@ requestAnimationFrame(() => document.body.classList.add('ready'));
 syncFromResults();
 
 const $ = (id) => document.getElementById(id);
-const GROUPS = [{ id: 'all', name: 'כל המסע' }, ...STAGES.map((s) => ({ id: s.id, name: s.name })), { id: 'yom-hamaa', name: 'יום המא״ה' }, { id: 'gibbush-matkal', name: 'גיבוש מטכ״ל / שלדג' }, { id: 'draft', name: 'הדראפט: 669 / קומנדו' }, { id: 'naval', name: 'ענף ים' }, { id: 'shayetet', name: 'גיבוש שייטת' }, { id: 'tzanhanim', name: 'גיבוש צנחנים' }, { id: 'yechatiyot', name: 'גיבוש יחט״יות' }, { id: 'lochamot', name: 'מסלול לוחמות' }, { id: 'oketz', name: 'גיבוש עוקץ' }, { id: 'klal-haman', name: 'מיון כלל חמ״ן' }, { id: 'tikshuv', name: 'מיון מקצועות המחשב' }, { id: 'dover', name: 'מיוני דובר צה״ל' }, { id: 'madag', name: 'מיון מדא״ג' }, { id: 'pilot-path', name: 'המסלול לטיס' }];
+const GROUPS = [{ id: 'all', name: 'כל המסע' }, ...STAGES.map((s) => ({ id: s.id, name: s.name })), { id: 'yom-hamaa', name: 'יום המא״ה' }, { id: 'gibbush-matkal', name: 'גיבוש מטכ״ל / שלדג' }, { id: 'draft', name: 'הדראפט: 669 / קומנדו' }, { id: 'naval', name: 'ענף ים' }, { id: 'shayetet', name: 'גיבוש שייטת' }, { id: 'tzanhanim', name: 'גיבוש צנחנים' }, { id: 'yechatiyot', name: 'גיבוש יחט״יות' }, { id: 'lochamot', name: 'מסלול לוחמות' }, { id: 'oketz', name: 'גיבוש עוקץ' }, { id: 'klal-haman', name: 'מיון כלל חמ״ן' }, { id: 'tikshuv', name: 'מיון מקצועות המחשב' }, { id: 'dover', name: 'מיוני דובר צה״ל' }, { id: 'madag', name: 'מיון מדא״ג' }, { id: 'yahalom', name: 'גיבוש יהל״ם ומורן' }, { id: 'madatz', name: 'מיון מדריכי צניחה' }, { id: 'lochem-yami', name: 'גיבוש לוחם חוד ימי' }, { id: 'argaman', name: 'מיון פלגת ארגמן' }, { id: 'teufa', name: 'מיון אשכול תעופה' }, { id: 'metzah', name: 'מיון חוקרי מצ״ח' }, { id: 'talpiot', name: 'מיון תלפיות' }, { id: 'havatzalot', name: 'מיון חבצלות' }, { id: 'psagot', name: 'מיון פסגות' }, { id: 'bakum', name: 'יום הגיוס' }, { id: 'pilot-path', name: 'המסלול לטיס' }];
 
 function renderJourney(animate = true) {
   const p = progress();

@@ -263,10 +263,10 @@ kbd {
   to { transform: translate(-50%, 0); opacity: 1; }
 }
 
+/* Inside the box, not over its edge: the box scrolls (overflow-y), so anything outside it is cut off. */
 .dialogue-speaker {
-  position: absolute;
-  top: -14px;
-  right: 20px;
+  width: fit-content;
+  margin-bottom: 8px;
   padding: 3px 14px;
   border-radius: 6px;
   background: var(--olive-600);
@@ -280,7 +280,7 @@ kbd {
 }
 
 .dialogue-text {
-  margin: 6px 0 0;
+  margin: 0;
   min-height: 2.8em;
   font-size: 1.12rem;
   line-height: 1.55;
@@ -404,6 +404,13 @@ kbd {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--olive-500);
+}
+
+/* Phone cards: up to four buttons that wrap with a gap instead of touching. */
+.phone .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .panel .actions {
@@ -1268,8 +1275,6 @@ kbd {
   }
 
   .dialogue-speaker {
-    position: static;
-    display: inline-block;
     margin-bottom: 4px;
     font-size: 0.82rem;
   }

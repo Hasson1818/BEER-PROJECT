@@ -377,7 +377,7 @@ async function end(game) {
   const next = state.outcome === 'interviews' || state.outcome === 'waived' ? { label: 'לשבוע ראיונות', href: '../interview-week/?new=1' } : null;
   const detail =
     state.outcome === 'commando' && unit
-      ? `${unit.text} ${unit.base}. רשמי: האימון המתקדם במתקן אדם. לפי ynet (יולי 2025), ביקשו מלוחמי הקומנדו לחתום על שנת קבע מלאה.`
+      ? `${unit.text} ${unit.base}. רשמי: האימון המתקדם במתקן אדם. לפי החלטת הרמטכ״ל (חדשות, 08.2025), ממתגייסי אוגוסט 2024: 8 חודשי קבע, עם אפשרות הארכה ל־12.`
       : outcome.detail;
   const buttons = [];
   if (next) buttons.push([next.label, 'next']);

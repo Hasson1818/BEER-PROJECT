@@ -1,0 +1,440 @@
+/* גיבוש לוחם ימי: on top of the shared field styles (the 3D naval base) and the יום סיירות HUD. */
+
+body {
+  background: #0f2233;
+}
+
+.bib {
+  background: #eef2f6;
+}
+
+.ctp-card .ly-sub {
+  margin: -4px 0 10px;
+  font-weight: 700;
+  color: #5fd0e8;
+}
+
+/* ---------- Home: a simple room behind the panels ---------- */
+
+.ly-home {
+  position: fixed;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, #3a3346 0%, #4a4257 62%, #6b5a46 62%, #574837 100%);
+}
+.ly-home.on {
+  display: block;
+}
+.ly-window {
+  position: absolute;
+  top: 14%;
+  inset-inline-end: 12%;
+  width: min(260px, 34vw);
+  height: min(180px, 24vh);
+  border: 10px solid #d9d2c3;
+  border-radius: 4px;
+  background: radial-gradient(circle at 70% 30%, #f8f2c8 0 6px, transparent 7px), linear-gradient(180deg, #0d1836, #253a6b);
+}
+.ly-desk {
+  position: absolute;
+  bottom: 22%;
+  inset-inline-start: 10%;
+  width: min(320px, 40vw);
+  height: 18px;
+  border-radius: 3px;
+  background: #8a6a45;
+  box-shadow: 0 60px 0 -6px #6d5236;
+}
+.ly-bed {
+  position: absolute;
+  bottom: 12%;
+  inset-inline-end: 6%;
+  width: min(380px, 46vw);
+  height: 70px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #c9d6e8 0 40%, #5b6f8f 40%);
+}
+.ly-home-tag {
+  position: absolute;
+  bottom: 18px;
+  inset-inline-start: 18px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f1e8cf;
+  font-weight: 700;
+}
+
+/* ---------- Panels ---------- */
+
+.panel .ly-icon {
+  font-size: 1.25rem;
+}
+.ly-num {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-inline-start: auto;
+  border-radius: 6px;
+  background: rgba(31, 59, 115, 0.12);
+  color: #1f3b73;
+  font-size: 0.78rem;
+  font-weight: 800;
+  order: 9;
+}
+.bag-item .ly-num {
+  order: 9;
+}
+.ly-keys {
+  margin: 8px 0 0 !important;
+  font-size: 0.8rem !important;
+  color: #5a5a4a;
+}
+.bag-grid.ly-one {
+  grid-template-columns: 1fr;
+}
+.ly-status {
+  min-height: 1.5em;
+  margin: 8px 0 !important;
+  font-weight: 700;
+  color: #1f3b73;
+}
+.ly-note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff6d6;
+}
+.ly-h3 {
+  margin: 10px 0 2px;
+  font-size: 1rem;
+  color: #1f3b73;
+}
+.ly-intro ul {
+  margin: 6px 0 0;
+  padding-inline-start: 1.2em;
+  line-height: 1.55;
+}
+.ly-intro kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  font: 700 0.8rem 'Heebo', sans-serif;
+  text-align: center;
+}
+
+/* The online screening. */
+.ly-url {
+  margin: -8px -10px 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #e4e9ef;
+  color: #3b4a63;
+  font-size: 0.8rem;
+  direction: ltr;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ly-gears {
+  display: block;
+  width: min(300px, 100%);
+  height: auto;
+  margin: 4px auto 8px;
+}
+.ly-gear {
+  fill: #dfe6ee;
+  stroke: #1f3b73;
+  stroke-width: 7;
+  stroke-dasharray: 6 5;
+}
+.ly-gears text {
+  font: 800 16px 'Heebo', sans-serif;
+  fill: #1f3b73;
+}
+.ly-gears .ly-arrow {
+  font-size: 26px;
+  fill: #c0392b;
+}
+
+/* Knots. */
+.ly-knots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 10px;
+  margin: 10px 0;
+}
+.ly-knot {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 2px rgba(31, 59, 115, 0.2);
+}
+.ly-knot h3 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  color: #1f3b73;
+}
+.ly-knot .ly-use {
+  margin: 0 0 4px !important;
+  font-size: 0.85rem;
+}
+.ly-knot ol,
+.ly-tied {
+  margin: 0;
+  padding-inline-start: 1.3em;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.ly-tied {
+  min-height: 1.2em;
+  margin-bottom: 6px;
+  color: #2f6b3f;
+  font-weight: 700;
+}
+.ly-step.packed {
+  opacity: 0.55;
+}
+
+/* The burning circle. */
+.ly-ring {
+  --out: 0;
+  position: relative;
+  width: min(220px, 70vw);
+  aspect-ratio: 1;
+  margin: 6px auto;
+  border-radius: 50%;
+  border: 8px dashed #ff6a1a;
+  background: radial-gradient(circle, #e9dcc0 0 60%, #d9c49a 100%);
+  box-shadow: 0 0 22px rgba(255, 106, 26, 0.55);
+}
+.ly-bucket {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 2rem;
+  transform: translate(-50%, calc(-50% + var(--out) * 24px));
+  transition: transform 0.6s ease;
+  z-index: 1;
+}
+.ly-bucket.shake {
+  animation: ly-shake 0.4s ease;
+}
+@keyframes ly-shake {
+  25% { margin-left: -6px; }
+  75% { margin-left: 6px; }
+}
+.ly-rope {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 3px;
+  background: #9a7650;
+  transform-origin: 0 50%;
+}
+.ly-rope.r0 { transform: rotate(45deg); }
+.ly-rope.r1 { transform: rotate(135deg); }
+.ly-rope.r2 { transform: rotate(225deg); }
+.ly-rope.r3 { transform: rotate(315deg); }
+
+/* The raft. */
+.ly-sea {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  margin: 8px 0;
+  border-radius: 12px;
+  background: repeating-linear-gradient(170deg, #2a6f97 0 14px, #2f7aa5 14px 28px);
+  overflow: hidden;
+}
+.ly-raftbody {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #9a7650;
+  box-shadow: 0 6px 0 #6d5236;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  transition: transform 0.1s linear;
+}
+.ly-meter {
+  position: relative;
+  height: 18px;
+  margin: 6px 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e05a47, #f2c94c 30%, #f2c94c 70%, #e05a47);
+}
+.ly-zone {
+  position: absolute;
+  inset-block: 0;
+  left: 32.5%;
+  width: 35%;
+  border-radius: 999px;
+  background: rgba(95, 208, 120, 0.75);
+}
+.ly-needle {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 26px;
+  margin-inline-start: -3px;
+  border-radius: 3px;
+  background: #15171a;
+}
+
+/* The swim. */
+.ly-lane {
+  position: relative;
+  height: 70px;
+  margin: 8px 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #e9dcc0 0 5%, #2f7aa5 5% 95%, #e9dcc0 95%);
+  overflow: hidden;
+}
+.ly-mark {
+  position: absolute;
+  top: 8px;
+  font-size: 1.4rem;
+}
+.ly-mark.m0 { inset-inline-start: 0; }
+.ly-mark.m1 { inset-inline-start: 33%; }
+.ly-mark.m2 { inset-inline-start: 62%; }
+.ly-mark.m3 { inset-inline-end: 0; }
+.ly-swimmer {
+  position: absolute;
+  bottom: 6px;
+  font-size: 1.6rem;
+  transition: inset-inline-start 0.1s linear;
+}
+
+/* Six minutes. */
+.ly-clock {
+  font: 400 2.6rem 'Secular One', 'Heebo', sans-serif;
+  color: #1f3b73;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ly-clock.low {
+  color: #c0392b;
+}
+.ly-worn {
+  min-height: 1.6em;
+  font-size: 1.3rem;
+  text-align: center;
+  letter-spacing: 4px;
+}
+
+/* The flood room. */
+.ly-room {
+  position: relative;
+  height: 210px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #4f5a62;
+  overflow: hidden;
+}
+.ly-water {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0;
+  background: linear-gradient(180deg, rgba(95, 208, 232, 0.85), rgba(31, 90, 140, 0.9));
+  transition: height 0.1s linear;
+}
+.ly-line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 80%;
+  border-top: 3px dashed #ff6a1a;
+  color: #ffd8bf;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding-inline-start: 6px;
+}
+.ly-wall {
+  position: absolute;
+  inset: 34px 10px 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.panel .ly-hole {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2b2f33;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  min-height: 44px;
+}
+.ly-hole .ly-num {
+  margin: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.ly-hole[data-state='leak'] {
+  background: #5fd0e8;
+  animation: ly-leak 0.5s ease-in-out infinite alternate;
+}
+.ly-hole[data-state='wedge'] {
+  background: #9a7650;
+}
+.ly-hole[data-state='sealed'] {
+  background: #6d5236;
+  box-shadow: inset 0 0 0 4px #e9dcc0;
+}
+@keyframes ly-leak {
+  to { box-shadow: 0 0 0 6px rgba(95, 208, 232, 0.35); }
+}
+
+/* Breath and the dark mask. */
+.ly-bar {
+  margin: 10px 0;
+}
+.button.ly-hold.on {
+  background: #1f3b73;
+}
+.panel.ly-blind {
+  background: #050607;
+  color: #d8dde3;
+}
+.panel.ly-blind h2 {
+  color: #d8dde3;
+}
+.panel.ly-blind .eyebrow,
+.panel.ly-blind .ly-keys {
+  color: #8a96a3;
+}
+.ly-feel {
+  min-height: 3em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f2c94c;
+}
+.panel.ly-blind .bag-item {
+  background: rgba(255, 255, 255, 0.08);
+  color: #d8dde3;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+
+/* The answer on the phone: up to four buttons. */
+.phone .actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .ly-room {
+    height: 190px;
+  }
+  .ly-knots {
+    grid-template-columns: 1fr;
+  }
+  .panel .actions {
+    flex-wrap: wrap;
+  }
+}

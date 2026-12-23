@@ -54,12 +54,10 @@
             <button class="group" type="button" data-pick="support">
               <span class="group-name">תומך לחימה</span>
               <small>תפקידים לצד הלוחמים: הדרכה, כושר ועוד</small>
-              <span class="stage-tag">חדש</span>
             </button>
             <button class="group" type="button" data-pick="noncombat">
               <span class="group-name">לא קרבי</span>
               <small>מודיעין, תקשוב, סייבר, חינוך, עורף ועוד</small>
-              <span class="stage-tag">חדש</span>
             </button>
             <div class="group-common" id="group-common"></div>
             <button id="back-groups" class="btn-back" type="button">← חזרה</button>
@@ -72,13 +70,92 @@
           </nav>
 
           <div id="stage-pool" hidden>
+            <a class="stage" data-group="combat" data-row="סיירות וקומנדו" href="../yahalom/?new=1">
+              <span class="stage-number">2·יה</span>
+              <span class="stage-text">
+                <strong>גיבוש יהל״ם ומורן</strong>
+                <small>המיון קורה בטירונות: צוקון, פירוק בחושך, ארגז חול ושדה מוקשים. ובתותחנים: מטוס, מפה וקובייה</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="combat" data-row="חי״ר וחטיבות" href="../madatz/?new=1">
+              <span class="stage-number">2·צנ</span>
+              <span class="stage-text">
+                <strong>מיון מדריכי צניחה</strong>
+                <small>ערב, לילה ויום בבסיס מרום: ביפים, מתח ומקבילים, הרצאה בלי פתקים, ריאיון וקפיצה ממגדל של 12 מטר</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="combat" data-row="חיל הים" href="../lochem-yami/?new=1">
+              <span class="stage-number">2·ל</span>
+              <span class="stage-text">
+                <strong>גיבוש לוחם חוד ימי</strong>
+                <small>סטי״ל · דבורה · סנפיר · ילת״ם. 36 שעות בחיפה: קשרים, רפסודה, ים, 6 דקות למדים יבשים וחדר הצפה</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="support" data-row="יחידות מיוחדות" href="../argaman/?new=1">
+              <span class="stage-number">2·א</span>
+              <span class="stage-text">
+                <strong>מיון פלגת ארגמן</strong>
+                <small>תומכי לחימה בקומנדו, יהל״ם, מורן והרב־ממדית. קודם שיבוץ בלי תפקיד, ורק אחר כך המיון.</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="support" data-row="בקרה ותעופה" href="../teufa/?new=1">
+              <span class="stage-number">2·תע</span>
+              <span class="stage-text">
+                <strong>מיון אשכול תעופה</strong>
+                <small>בקרה אווירית · פקחות טיסה · מדריכת סימולטור: מבחן מקוון מהבית, ואחריו שלושה מסלולים שונים</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="support" data-row="משטרה צבאית" href="../metzah/?new=1">
+              <span class="stage-number">2·מצ</span>
+              <span class="stage-text">
+                <strong>מיון חוקרי מצ״ח</strong>
+                <small>יום של ארבע תחנות: שאלון ביוגרפי, שיחת פתיחה, סימולציה של עשרה עם תיק חקירה, וריאיון מול מפקד/ת בכיר/ה</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="noncombat" data-row="תוכניות מצוינות" href="../talpiot/?new=1">
+              <span class="stage-number">2·תל</span>
+              <span class="stage-text">
+                <strong>מיון תלפיות</strong>
+                <small>איתור אחרי הצו, יום מבחנים במתמטיקה ופיזיקה, סדנה של יומיים, ועדה בלעדיך ורגע החתימה. כולל טירונות קרבית</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="noncombat" data-row="תוכניות מצוינות" href="../havatzalot/?new=1">
+              <span class="stage-number">2·ח</span>
+              <span class="stage-text">
+                <strong>מיון חבצלות</strong>
+                <small>תוכנית של אמ״ן, דרך מיון שחקים: יום מבחנים, כנס עם הורה, דינמיקה, ראיונות, פסיכומטרי 650 ורגע החתימה</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="noncombat" data-row="תוכניות מצוינות" href="../psagot/?new=1">
+              <span class="stage-number">2·פ</span>
+              <span class="stage-text">
+                <strong>מיון פסגות</strong>
+                <small>לא 8200: תוכנית של מפא״ת דרך העתודה. פסיכומטרי 675, טופס עד 28.2, ועדות בלעדיך, ראיון ויום חיול</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
+            <a class="stage" data-group="all" data-row="שלבים לכולם" href="../bakum/?new=1">
+              <span class="stage-number">5</span>
+              <span class="stage-text">
+                <strong>יום הגיוס</strong>
+                <small>אתר גיוס, אוטובוס לבקו״ם, דף מדבקות, תחנות, מדים, ואוטובוס לטירונות</small>
+              </span>
+              <span class="stage-tag">חדש</span>
+            </a>
             <a class="stage" data-group="support" data-row="הדרכה וכושר" href="../madag/?new=1">
               <span class="stage-number">2·כ</span>
               <span class="stage-text">
                 <strong>מיון מדא״ג</strong>
                 <small>מדריכי/ות כושר קרבי: תיק לווינגייט, בדיקת חובשים, מבחן ביפים, ריאיון פסיכולוגי ותשובה באותו יום</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="noncombat" data-row="תקשוב וסייבר" href="../tikshuv/?new=1">
               <span class="stage-number">2·ת</span>
@@ -86,7 +163,6 @@
                 <strong>מיון מקצועות המחשב</strong>
                 <small>יום מבחנים מקוון: שפת תכנות מומצאת, קוד, חשיבה בינארית ואנגלית, שאלון אישיות ודירוג מקצועות</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="noncombat" data-row="תקשורת" href="../dover/?new=1">
               <span class="stage-number">2·ד</span>
@@ -94,7 +170,6 @@
                 <strong>מיוני דובר צה״ל</strong>
                 <small>כנס חשיפה ושאלון מקוון, ואז יום מיון: דינמיקה קבוצתית, ריאיון עם מבחן ידע ותחקיר ביטחוני</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="noncombat" data-row="מודיעין" href="../klal-haman/?new=1">
               <span class="stage-number">2·מ</span>
@@ -102,7 +177,6 @@
                 <strong>מיון כלל חמ״ן</strong>
                 <small>מיוני המודיעין: מבחנים מקוונים מהבית, שאלון אישי, ריאיון בתל אביב, תחקיר ביטחוני ושיבוץ</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="all" data-row="שלבים לכולם" href="../tzav-rishon/?new=1">
               <span class="stage-number">1</span>
@@ -117,7 +191,6 @@
                 <strong>יום המא״ה ושאלון ההעדפות</strong>
                 <small>מהבית: מבחנים ממוחשבים, זום עם קבוצה, הדרכה וסימולציות, 12 ציונים, ערעור ושאלון</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="לוחמות" href="../lochamot/?new=1">
               <span class="stage-number">1·ל</span>
@@ -125,7 +198,6 @@
                 <strong>מסלול לוחמות</strong>
                 <small>יום מיון לוחמות בתל השומר: תדריך, BMI, שיחות עם לוחמות, טופס העדפות ושיבוץ. ליחידות המובחרות: יום שדה</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="סיירות וקומנדו" href="../oketz/?new=1">
               <span class="stage-number">2·ע</span>
@@ -133,7 +205,6 @@
                 <strong>גיבוש עוקץ</strong>
                 <small>מתקן אדם, בשני מסלולים: לוחמים (שלושה ימים לפני הגיוס) ולוחמות (כ־42 שעות בטירונות). ג׳ריקנים, אוהל בארבע דקות, שדה מוקשים, מסדר שקט, ובסוף: הכלב</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="סיירות וקומנדו" href="../yom-sayarot/?new=1">
               <span class="stage-number">2</span>
@@ -149,7 +220,6 @@
                 <strong>גיבוש מטכ״ל / שלדג</strong>
                 <small>חמישה ימים בדיונות: צוקון 20 ק״ג, ניפויים ביום ג׳, נשק, קשר 669 וסוציומטרי</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="סיירות וקומנדו" href="../draft/?new=1">
               <span class="stage-number">2++</span>
@@ -157,7 +227,6 @@
                 <strong>הדראפט · 669 / קומנדו</strong>
                 <small>יום הבריכה של 669: שחייה, דריכת מים, צלילה, טבעת הלחץ וחילוץ בסירות. או שיבוץ למגלן, אגוז ודובדבן</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="חיל הים" href="../naval/?new=1">
               <span class="stage-number">2·ים</span>
@@ -165,7 +234,6 @@
                 <strong>ענף ים · חובלים / צוללות</strong>
                 <small>מיון מקוון, ואז עתלית: ריצת סינון, פנקס, סירות גומי, סירת ההקאות, מסדר הדמעות, סער 6 או סיור בצוללת</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="חיל הים" href="../shayetet/?new=1">
               <span class="stage-number">2·ש</span>
@@ -173,7 +241,6 @@
                 <strong>גיבוש שייטת 13</strong>
                 <small>חמישה ימים בעתלית: 2,000 מ׳ על חול, 400 מ׳ בים, ציפה עם מסכה מושחרת, יום בריכה, סירות ובריכת לחץ</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="חי״ר וחטיבות" href="../tzanhanim/?new=1">
               <span class="stage-number">2·צ</span>
@@ -181,7 +248,6 @@
                 <strong>גיבוש צנחנים</strong>
                 <small>יום אחד בבא״ח: מבחן ביפ (מינימום 6:30), המתנה, ראיון מול אנשי מילואים, ובור החול: ספרינטים, שדה מוקשים ודילמה</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="חי״ר וחטיבות" href="../yechatiyot/?new=1">
               <span class="stage-number">2·י</span>
@@ -189,7 +255,6 @@
                 <strong>גיבוש יחט״יות</strong>
                 <small>שבוע ראשון בטירונות, לסיירת של החטיבה: בוחן סף, שלושה לילות של סדרי הגעה, אלונקות וצוקון, פצצת אטום, סוציומטרי ומסדר דמעות</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="חיל האוויר" href="../gibbush-tayis/?new=1">
               <span class="stage-number">3</span>
@@ -205,7 +270,6 @@
                 <strong>שבוע ראיונות</strong>
                 <small>יום אחד בבקו״ם: זום, דירוג יחידות, המתנה, ראיונות ותשובה</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
             <a class="stage" data-group="combat" data-row="חיל האוויר" href="../pilot-path/">
               <span class="stage-number">✈</span>
@@ -213,7 +277,6 @@
                 <strong>המסלול לטיס</strong>
                 <small>חמישה שלבים לקורס טיס: מבחנים בבית, ירפ״א א׳ וב׳, פסיכולוג וגיבוש</small>
               </span>
-              <span class="stage-tag">חדש</span>
             </a>
           </div>
         </div>

@@ -293,6 +293,9 @@ a.btn {
   font-family: 'Secular One', 'Heebo', sans-serif;
   font-size: 1.3rem;
 }
+.stage-number.long {
+  font-size: 0.95rem;
+}
 
 .stage-text {
   display: flex;
@@ -417,6 +420,9 @@ a.btn {
   height: 30px;
   font-size: 0.85rem;
   box-shadow: 0 0 0 2px var(--khaki-200);
+}
+.stage-thumb .stage-number.long {
+  font-size: 0.72rem;
 }
 
 .stage:has(.stage-thumb) {

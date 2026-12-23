@@ -1,0 +1,641 @@
+/* מיון מדריכי צניחה: on top of the shared game styles and the pilot-path screens. Prefix mz-. The beep-test rules
+   (md-*) are copied from madag so the two stages stay independent. */
+
+body {
+  background: #12141f;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.mz-screen {
+  background: radial-gradient(1200px 700px at 50% 12%, #3b2432 0%, #12141f 72%);
+  overflow-y: auto;
+}
+
+.mz-card {
+  display: grid;
+  gap: 12px;
+  width: min(860px, 100%);
+  margin: auto;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(14, 14, 24, 0.78);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(240, 190, 170, 0.18);
+  min-width: 0;
+}
+
+.mz-card [hidden] {
+  display: none !important;
+}
+
+.mz-card .pp-title {
+  margin-bottom: 0;
+}
+
+.mz-card .pp-sub {
+  margin: 0;
+}
+
+.mz-h3 {
+  margin: 4px 0 6px;
+  font-size: 1.05rem;
+  color: #ffd8b0;
+}
+
+.mz-muted {
+  margin: 0;
+  color: var(--pp-muted);
+  font-size: 0.88rem;
+}
+
+.mz-counter {
+  margin: 0;
+  font-weight: 800;
+  color: #f2c94c;
+}
+
+.mz-center {
+  justify-content: center;
+}
+
+.mz-center-text {
+  text-align: center;
+}
+
+/* Bag and errands. */
+.mz-card .bag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 8px;
+}
+
+.mz-card .bag-item {
+  background: rgba(255, 255, 255, 0.92);
+  min-height: 52px;
+}
+
+.mz-card .bag-item.packed {
+  background: #7a2a2a;
+  color: #fff4ea;
+}
+
+.mz-card .bag-item.missing {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.mz-item-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mz-item-text small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.mz-icon {
+  font-size: 1.3rem;
+}
+
+.mz-note {
+  margin: 0;
+  min-height: 1.4em;
+  color: #ffd27a;
+}
+
+/* The info sheet: a paper document inside the browser window. */
+.mz-doc-screen .pp-window {
+  height: min(760px, 100%);
+}
+
+.mz-doc {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 30px);
+  border-radius: 6px;
+  background: #f7f4ec;
+  color: #1f2328;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  line-height: 1.6;
+}
+
+.mz-doc-label {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #f1dfc2;
+  color: #6a4210;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mz-doc-title {
+  margin: 0 0 10px;
+  font-family: 'Secular One', 'Heebo', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+}
+
+.mz-doc-sec h3 {
+  margin: 14px 0 4px;
+  font-size: 1rem;
+  color: #7a2a2a;
+  border-bottom: 1px solid #e2d6c0;
+}
+
+.mz-doc-sec ul {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.mz-doc-foot {
+  margin: 16px 0 0;
+  font-size: 0.8rem;
+  color: #6b6458;
+}
+
+/* Lecture preparation. */
+.mz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mz-chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #23263a;
+  color: #e8eefc;
+  font: 600 0.95rem 'Heebo', sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(240, 190, 170, 0.25);
+  text-align: start;
+}
+
+.mz-chip.on {
+  background: #f2c94c;
+  color: #1a1408;
+}
+
+.mz-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mz-split {
+  display: grid;
+  gap: 10px;
+}
+
+.mz-split-row {
+  display: grid;
+  grid-template-columns: 1fr auto 44px auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mz-split-name {
+  font-weight: 700;
+  min-width: 0;
+}
+
+.mz-split-value {
+  text-align: center;
+  font-size: 1.4rem;
+  color: #f2c94c;
+}
+
+.mz-round {
+  width: 44px;
+  padding: 0;
+  font-size: 1.3rem;
+}
+
+.mz-slots {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mz-slot {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.mz-slot small {
+  color: #ffd8b0;
+  font-weight: 800;
+}
+
+.mz-slot.full {
+  border-style: solid;
+  background: rgba(242, 201, 76, 0.12);
+}
+
+/* The beep test (copied from madag). */
+.md-hud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: #f1e8ea;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-hud b {
+  color: #f2c94c;
+}
+
+.md-track {
+  position: relative;
+  height: 110px;
+  border-radius: 12px;
+  background: repeating-linear-gradient(90deg, #3c7a3f 0 40px, #357239 40px 80px);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.md-line {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 5px;
+  background: #fafafa;
+  border-radius: 3px;
+}
+
+.md-line.a {
+  inset-inline-start: 4%;
+}
+
+.md-line.b {
+  inset-inline-end: 4%;
+}
+
+.md-runner {
+  position: absolute;
+  top: 32px;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.md-runner.back {
+  transform: scaleX(-1);
+}
+
+.md-meters {
+  position: absolute;
+  bottom: 6px;
+  inset-inline: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+}
+
+.md-bars {
+  display: grid;
+  gap: 6px;
+}
+
+.md-bar {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 8px;
+  color: #e6d8dc;
+}
+
+.md-bar span {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.md-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #7fd18b;
+  transition: width 0.1s linear;
+}
+
+.md-bar i.low {
+  background: #e0644f;
+}
+
+.md-warn {
+  min-height: 1.5em;
+  margin: 0;
+  color: #ffd27a;
+  font-weight: 700;
+  text-align: center;
+}
+
+.md-step {
+  justify-self: center;
+  width: min(320px, 100%);
+  padding-block: 22px;
+  font-size: 1.4rem;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Pull-ups and dips. */
+.mz-fig {
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #24324a, #1a2436);
+}
+
+.mz-rhythm {
+  position: relative;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.mz-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(127, 209, 139, 0.45);
+  box-shadow: inset 0 0 0 2px #7fd18b;
+}
+
+.mz-marker {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 6px;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.mz-marker.in {
+  background: #f2c94c;
+}
+
+/* The lecture. */
+.mz-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mz-seg {
+  padding: 8px 2px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbbfc4;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mz-seg.now {
+  background: rgba(242, 201, 76, 0.22);
+  color: #fff;
+}
+
+.mz-seg.past {
+  background: rgba(127, 209, 139, 0.14);
+}
+
+.mz-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-inline-start: -1px;
+  background: #ff8f6b;
+}
+
+.mz-bubble {
+  margin: 0;
+  min-height: 3.2em;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f7f4ec;
+  color: #1f2328;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.mz-crowd {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.mz-face {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbbfc4;
+  cursor: pointer;
+  font: 700 0.75rem 'Heebo', sans-serif;
+}
+
+.mz-face-emoji {
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.mz-face.bored {
+  background: rgba(242, 201, 76, 0.25);
+  box-shadow: inset 0 0 0 2px #f2c94c;
+  animation: mz-pulse 0.8s ease-in-out infinite alternate;
+}
+
+.mz-face.asleep {
+  background: rgba(224, 100, 79, 0.2);
+}
+
+@keyframes mz-pulse {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.mz-next {
+  min-width: min(260px, 100%);
+  font-size: 1.15rem;
+}
+
+/* The tower. */
+.mz-tower-screen {
+  align-items: flex-start;
+}
+
+.mz-tower-canvas {
+  width: 100%;
+  height: clamp(220px, 46vh, 380px);
+  border-radius: 12px;
+  touch-action: none;
+}
+
+.mz-tower-say {
+  margin: 0;
+  min-height: 2.6em;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.mz-harness {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7f4ec;
+  color: #1f2328;
+}
+
+.mz-harness .mz-h3 {
+  color: #7a2a2a;
+}
+
+.mz-harness .pp-eyebrow {
+  color: #6a4210;
+}
+
+.mz-harness-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.mz-harness .pp-btn.secondary {
+  color: #1f2328;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.3);
+}
+
+.mz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mz-hold,
+.mz-act {
+  min-width: min(150px, 100%);
+  min-height: 56px;
+  font-size: 1.1rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.mz-hold.on {
+  filter: brightness(1.25);
+  transform: scale(0.97);
+}
+
+.mz-act {
+  background: #f2c94c;
+}
+
+/* Painted backdrops for the room scenes that have no illustration. */
+body[data-mz-mood='dusk'] .kh-room {
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0.05), rgba(10, 16, 28, 0.75)),
+    linear-gradient(180deg, #f0a35e 0%, #c9677a 42%, #4a3352 66%, #2a2633 66.4%, #1d1b22 100%);
+}
+
+body[data-mz-mood='night'] .kh-room {
+  background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 34% 9%, #fff 50%, transparent 52%),
+    radial-gradient(2px 2px at 58% 22%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 81% 12%, #fff 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 90% 30%, #fff 50%, transparent 52%),
+    repeating-linear-gradient(90deg, #2c3550 0 70px, #262d45 70px 82px) 0 62% / 100% 38% no-repeat,
+    linear-gradient(180deg, #070b1c 0%, #141a36 62%, #1d2034 62%, #13141f 100%);
+}
+
+body[data-mz-mood='hall'] .kh-room {
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0.05), rgba(10, 16, 28, 0.7)),
+    linear-gradient(#f4f6f4, #e8ece8) 50% 14% / 44% 30% no-repeat,
+    linear-gradient(#6d5a3e, #6d5a3e) 50% calc(14% + 1px) / calc(44% + 12px) calc(30% + 12px) no-repeat,
+    linear-gradient(180deg, #d9cdb4 0 64%, #8a7a62 64% 100%);
+}
+
+body[data-mz-mood='field'] .kh-room {
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0), rgba(10, 16, 28, 0.7)),
+    linear-gradient(180deg, #9cc7e6 0%, #dbeaf2 56%, #7a9a4a 56.4%, #5d7a34 100%);
+}
+
+body[data-mz-mood='tower'] .kh-room {
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0), rgba(10, 16, 28, 0.72)),
+    linear-gradient(#3e4850, #3e4850) 77% 22% / 15% 8px no-repeat,
+    linear-gradient(#5b6670, #5b6670) 71% 100% / 7px 78% no-repeat,
+    linear-gradient(#5b6670, #5b6670) 83% 100% / 7px 78% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(91, 102, 112, 0.8) 46px 50px) 77% 100% / 12% 78% no-repeat,
+    linear-gradient(180deg, #6fa8d8 0%, #cfe3ef 70%, #c9b48a 70.4%, #b39d72 100%);
+}
+
+body[data-mz-mood='clinic'] .kh-room {
+  background: linear-gradient(180deg, rgba(10, 16, 28, 0.02), rgba(10, 16, 28, 0.7)),
+    linear-gradient(180deg, #e6eef3 0 64%, #b9c8d2 64% 100%);
+}
+
+@media (max-width: 560px) {
+  .mz-card {
+    border-radius: 12px;
+  }
+  .mz-split-row {
+    grid-template-columns: 1fr auto 36px auto;
+    gap: 6px;
+  }
+  .mz-slot {
+    grid-template-columns: 56px 1fr;
+  }
+  .mz-seg {
+    font-size: 0.68rem;
+  }
+  .mz-crowd {
+    gap: 4px;
+  }
+  .mz-hold,
+  .mz-act {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,795 @@
+/* מיון חבצלות: on top of the shared game styles, the pilot-path screens and the mt-* test look. */
+
+body {
+  background: #120f1f;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+/* ---------- Shared bits ---------- */
+
+.hv-logo {
+  background: linear-gradient(140deg, #5b3f9e, #231545);
+  box-shadow: 0 10px 30px rgba(120, 80, 200, 0.45);
+  font-size: 1.05rem;
+}
+
+.hv-tag {
+  margin-inline-end: 8px;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.hv-math {
+  display: inline-block;
+  font-family: ui-monospace, Menlo, monospace;
+  font-weight: 800;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+
+.hv-screen {
+  overflow-y: auto;
+  align-items: flex-start;
+  background: radial-gradient(1100px 700px at 50% 10%, #2c2152 0%, #120f1f 72%);
+}
+
+.hv-card {
+  display: grid;
+  gap: 10px;
+  width: min(820px, 100%);
+  margin: auto;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(16, 12, 32, 0.8);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(190, 160, 255, 0.2);
+}
+
+.hv-page {
+  display: grid;
+  gap: 10px;
+  width: min(860px, 100%);
+  margin: 0 auto;
+}
+
+.hv-h2 {
+  margin: 6px 0 0;
+  color: #f2c94c;
+  font-size: 1.05rem;
+}
+
+.hv-q {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  width: 100%;
+}
+
+/* ---------- The gate ---------- */
+
+.hv-req {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #e9e4fb;
+  line-height: 1.5;
+}
+
+.hv-req li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hv-rows {
+  display: grid;
+  gap: 8px;
+}
+
+.hv-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.hv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hv-chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e9e4fb;
+  font: 700 0.95rem 'Heebo', sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px rgba(190, 160, 255, 0.25);
+}
+
+.hv-chip.on {
+  background: #f2c94c;
+  color: #241a05;
+  box-shadow: none;
+}
+
+.hv-verdict:empty {
+  display: none;
+}
+
+.hv-checks {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.hv-checks .good {
+  color: #6fe0a8;
+}
+
+.hv-checks .bad {
+  color: #ff8b8b;
+}
+
+.hv-why {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-weight: 700;
+}
+
+.hv-why.invite {
+  box-shadow: inset 4px 0 0 #4cd29a;
+}
+
+.hv-why.reachout {
+  box-shadow: inset 4px 0 0 #ffc857;
+}
+
+.hv-why.fail {
+  box-shadow: inset 4px 0 0 #ff6b6b;
+}
+
+/* ---------- The reach-out mail ---------- */
+
+.hv-mail-head {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #1b1533;
+  color: #c9bdf0;
+  font-size: 0.9rem;
+}
+
+.hv-mail-head p,
+.hv-letter {
+  margin: 0;
+}
+
+.hv-letter {
+  color: #fff;
+  line-height: 1.6;
+}
+
+.hv-reasons {
+  display: grid;
+  gap: 8px;
+}
+
+.hv-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1d1730;
+  font: 600 0.98rem/1.5 'Heebo', sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hv-reason.on {
+  background: #3f2d7a;
+  color: #fff;
+}
+
+.hv-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 800;
+}
+
+/* ---------- The months bar ---------- */
+
+.hv-timeline {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hv-timeline li {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d9d2f2;
+}
+
+.hv-timeline li.past {
+  opacity: 0.55;
+}
+
+.hv-timeline li.now {
+  background: rgba(242, 201, 76, 0.16);
+  color: #fff;
+  box-shadow: inset 0 0 0 2px #f2c94c;
+}
+
+.hv-month {
+  font-weight: 800;
+  color: #f2c94c;
+}
+
+.hv-here {
+  grid-column: 1 / -1;
+  color: #f2c94c;
+  font-size: 0.85rem;
+}
+
+/* ---------- The continuation scores ---------- */
+
+.hv-scores {
+  display: grid;
+  gap: 6px;
+}
+
+.hv-score {
+  display: grid;
+  grid-template-columns: 70px 1fr 110px;
+  grid-template-areas: 'name meter pass' 'name sub pass';
+  align-items: center;
+  gap: 2px 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9e4fb;
+}
+
+.hv-score b {
+  grid-area: name;
+}
+
+.hv-score small {
+  grid-area: sub;
+  color: #a99fcf;
+}
+
+.hv-score.main {
+  background: rgba(242, 201, 76, 0.12);
+  box-shadow: inset 0 0 0 2px rgba(242, 201, 76, 0.6);
+}
+
+.hv-meter {
+  grid-area: meter;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.hv-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #7b5cd6, #b9a3ff);
+  transition: width 0.8s ease;
+}
+
+.hv-pass {
+  grid-area: pass;
+  font-weight: 800;
+  text-align: center;
+}
+
+.hv-pass.good {
+  color: #6fe0a8;
+}
+
+.hv-pass.bad {
+  color: #8a80aa;
+}
+
+/* ---------- Waiting ---------- */
+
+.hv-phone {
+  display: grid;
+  gap: 10px;
+  width: min(380px, 100%);
+  margin: auto;
+  padding: 18px 16px;
+  border-radius: 28px;
+  background: #0b0a14;
+  box-shadow: 0 0 0 6px #241f38, 0 20px 60px rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+
+.hv-phone-time {
+  color: #b9a3ff;
+  font-weight: 800;
+  text-align: center;
+}
+
+.hv-phone-empty {
+  margin: 0;
+  padding: 18px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ---------- The conference form ---------- */
+
+.hv-whisper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(640px, 100%);
+  margin: 0 auto;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #2a2148;
+  color: #fff;
+  line-height: 1.5;
+}
+
+.hv-whisper p {
+  margin: 0;
+  font-style: italic;
+}
+
+.hv-whisper-face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6f2e6, #b9b2a0);
+  font-size: 1.6rem;
+}
+
+.hv-form .td-rank .kh-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+}
+
+/* ---------- The group dynamics ---------- */
+
+.hv-dyn {
+  width: min(920px, 100%);
+}
+
+.hv-dyn-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #e9e4fb;
+  font-weight: 700;
+}
+
+.hv-dyn-clock {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #241c40;
+  color: #f2c94c;
+  font: 800 1.2rem ui-monospace, Menlo, monospace;
+}
+
+.hv-dyn-clock.low {
+  color: #ff8b8b;
+}
+
+.hv-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 8px;
+}
+
+.hv-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f4efe0;
+  color: #2a2d1d;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.hv-info.fresh {
+  background: #fff2b8;
+  box-shadow: 0 0 0 3px #f2c94c;
+  animation: hv-pop 0.6s ease;
+}
+
+@keyframes hv-pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+.hv-info.good {
+  box-shadow: inset 0 0 0 2px #2f9e6b;
+}
+
+.hv-info.bad {
+  box-shadow: inset 0 0 0 2px #d0524a;
+}
+
+.hv-info-icon {
+  font-size: 1.4rem;
+}
+
+.hv-info:has(.hv-kind-tag) {
+  grid-template-columns: auto 1fr auto;
+}
+
+.hv-kinds {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+}
+
+.hv-kind {
+  flex: 1;
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  color: #2a2d1d;
+  font: 700 0.88rem 'Heebo', sans-serif;
+  cursor: pointer;
+}
+
+.hv-kind.on {
+  background: #3f2d7a;
+  color: #fff;
+}
+
+.hv-kind-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(63, 45, 122, 0.12);
+  color: #4a3a80;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hv-dyn-talk {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(14, 12, 30, 0.95);
+}
+
+/* ---------- The psychometric ---------- */
+
+.hv-psy {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.hv-psy-score {
+  font: 800 3.2rem 'Heebo', sans-serif;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hv-psy-score.good {
+  color: #6fe0a8;
+}
+
+.hv-psy-score.bad {
+  color: #ff8b8b;
+}
+
+/* ---------- The signature ---------- */
+
+.hv-doc {
+  background: #f6f1e3;
+  color: #2a2438;
+}
+
+.hv-doc .pp-title {
+  color: #2a2438;
+}
+
+.hv-doc .hv-req {
+  color: #2a2438;
+}
+
+.hv-doc .hv-req li {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.hv-doc .kh-note {
+  color: #6a6080;
+}
+
+/* The light paper needs darker label colours than the dark screens (the pale blue and yellow were hard to read). */
+.hv-doc .pp-eyebrow {
+  color: #34528f;
+}
+
+.hv-doc .hv-tag.official {
+  background: rgba(47, 158, 107, 0.16);
+  color: #1d6b46;
+}
+
+.hv-doc .hv-tag.prep {
+  background: rgba(214, 150, 20, 0.18);
+  color: #7a4f00;
+}
+
+.hv-doc .pp-btn.secondary {
+  color: #2a2438;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.25);
+}
+
+.hv-sign-line {
+  min-height: 52px;
+  border-bottom: 2px solid #2a2438;
+  font-size: 2rem;
+  text-align: start;
+}
+
+.hv-sign-line.signed {
+  animation: hv-pop 0.5s ease;
+}
+
+/* ---------- Test items ---------- */
+
+.hv-rules {
+  font-size: 1rem;
+}
+
+.hv-rules p {
+  margin: 4px 0;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.hv-robot-q {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hv-code {
+  margin: 0;
+  padding: 10px 14px 10px 14px;
+  padding-inline-start: 34px;
+  min-width: 200px;
+  border-radius: 12px;
+  background: #13102a;
+  color: #d8ccff;
+  font: 600 0.95rem/1.7 'Heebo', sans-serif;
+  box-shadow: inset 0 0 0 1px rgba(190, 160, 255, 0.25);
+}
+
+.hv-code li::marker {
+  color: #7c6ab8;
+}
+
+.hv-code .hv-indent-1 {
+  padding-inline-start: 22px;
+}
+
+.hv-code .hv-indent-2 {
+  padding-inline-start: 44px;
+}
+
+.hv-code .changed {
+  color: #f2c94c;
+  font-weight: 800;
+}
+
+.hv-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 42px);
+  grid-auto-rows: 42px;
+  gap: 3px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #0d0b1d;
+  direction: ltr;
+}
+
+.hv-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #2b2550;
+}
+
+.hv-cell.wall {
+  background: repeating-linear-gradient(45deg, #5a5266 0 6px, #423b4f 6px 12px);
+}
+
+.hv-cell.marked {
+  cursor: pointer;
+  background: #3c3270;
+}
+
+.hv-cell.marked:hover {
+  background: #54459b;
+}
+
+.hv-robot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #4ea1ff;
+  color: #06142c;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.hv-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #f2c94c;
+  color: #241a05;
+  font-weight: 800;
+}
+
+.hv-star {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 3px;
+  color: #f2c94c;
+  font-size: 0.9rem;
+}
+
+/* Copied from מיון כלל חמ״ן (its stylesheet is not loaded here): the language sheet and the pair comparison. */
+
+.kh-sheet {
+  width: min(680px, 100%);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f4efe0;
+  color: #2a2d1d;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.kh-sheet p {
+  margin: 4px 0;
+  font-weight: 700;
+}
+
+.kh-sheet ol {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.kh-pair {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.kh-pair span {
+  padding: 8px 18px;
+  border-radius: 10px;
+  background: #1b2740;
+  color: #fff;
+  font: 700 1.5rem ui-monospace, Menlo, monospace;
+  letter-spacing: 0.18em;
+  direction: ltr;
+}
+
+/* Room scenes without a picture (the conference hall): rows of seats in the stage colours. */
+.kh-room {
+  background:
+    linear-gradient(180deg, rgba(18, 15, 31, 0.15), rgba(18, 15, 31, 0.88)),
+    repeating-linear-gradient(0deg, #3a2f5e 0 26px, #2d2450 26px 30px),
+    #2d2450;
+}
+
+@media (max-width: 560px) {
+  .hv-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .hv-timeline li {
+    grid-template-columns: 1fr;
+  }
+  .hv-score {
+    grid-template-columns: 62px 1fr 86px;
+    font-size: 0.9rem;
+  }
+  .hv-grid {
+    grid-template-columns: repeat(5, 38px);
+    grid-auto-rows: 38px;
+  }
+  .hv-code {
+    min-width: 0;
+    width: 100%;
+  }
+  .hv-psy-score {
+    font-size: 2.6rem;
+  }
+  /* The dynamics on a phone: compact cards, so the round's choices stay in view. */
+  .hv-dyn {
+    gap: 8px;
+    padding: 12px;
+  }
+  .hv-cards {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .hv-info {
+    gap: 2px 8px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    line-height: 1.3;
+  }
+  .hv-info-icon {
+    font-size: 1.05rem;
+  }
+  .hv-dyn-talk {
+    padding: 10px;
+  }
+  /* The conference form: two programmes per row. */
+  .hv-form .td-rank .kh-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

@@ -198,7 +198,7 @@ export function resultsSms(ui, { bib, outcome, lines, nextLabel = 'לשלב הב
   return ui.panel('phone-wrap', (panel, close) => {
     panel.className = 'phone';
     const screen = el('div', 'phone-screen');
-    screen.append(el('div', 'phone-time', 'יום 3 · 17:20'));
+    screen.append(el('div', 'phone-time', 'למחרת · 19:40'));
     play('sms', { volume: 0.8 });
     const sms = el('div', 'sms');
     sms.append(el('b', '', 'צה״ל · מיונים'), `שלום ${bib}, תשובות יום השדה: `, el('strong', 'sms-outcome', outcome.title));

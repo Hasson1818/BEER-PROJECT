@@ -1,0 +1,856 @@
+/* Additions for גיבוש יהל״ם ומורן on top of yom-sayarot/src/style.css (and shared game.css / field.css). */
+
+body {
+  background: #1d2416;
+}
+
+.bib {
+  background: #e9ecd8;
+}
+
+.result-tile.dim {
+  opacity: 0.55;
+}
+
+.result-tile span {
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+.panel .yh-help {
+  font-size: 0.9rem;
+  color: #4a4a3a;
+}
+
+.panel .yh-status {
+  min-height: 1.4em;
+  font-weight: 700;
+  color: var(--olive-900);
+}
+
+/* ---------- The opening card ---------- */
+
+.panel .yh-lead {
+  font-weight: 700;
+}
+
+.yh-keys {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #efe6cf;
+  font-size: 0.88rem;
+}
+
+.yh-keys dt {
+  font-weight: 800;
+  color: var(--olive-900);
+}
+
+.yh-keys dd {
+  margin: 0;
+}
+
+/* ---------- The route picker ---------- */
+
+.yh-cards {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 6px;
+}
+
+.panel .yh-card {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 2px rgba(75, 83, 32, 0.45);
+  color: var(--olive-900);
+  text-align: start;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.panel .yh-card:hover,
+.panel .yh-card:focus-visible {
+  background: #ffffff;
+  transform: translateX(-3px);
+  outline: none;
+}
+
+.yh-card strong {
+  font-size: 1.05rem;
+}
+
+.yh-card .yh-line {
+  font-size: 0.88rem;
+}
+
+.yh-card .yh-note {
+  font-size: 0.8rem;
+  color: #5b5a3c;
+}
+
+.panel .yh-card.locked {
+  opacity: 0.6;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.yh-card.shake {
+  animation: yh-shake 0.35s ease;
+}
+
+@keyframes yh-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* ---------- Booklet ---------- */
+
+.yh-symbols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.yh-symbol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #efe6cf;
+  font-size: 0.9rem;
+}
+
+.yh-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 1.1rem;
+}
+
+.yh-mark-0 { color: #2f5d8a; }
+.yh-mark-1 { color: #d8a90f; }
+.yh-mark-2 { color: #3f7a32; }
+.yh-mark-3 { color: #b3261e; }
+
+.yh-lines {
+  margin: 6px 0 10px;
+  padding-inline-start: 20px;
+  line-height: 1.6;
+}
+
+/* ---------- A. Parts in the dark ---------- */
+
+.yh-demo {
+  margin: 6px 0 10px;
+  padding-inline-start: 22px;
+  line-height: 1.8;
+  font-weight: 700;
+}
+
+.yh-weapon.dark {
+  background: #1f241a;
+  color: #e9e4d2;
+}
+
+.yh-weapon.dark h2,
+.yh-weapon.dark .yh-status,
+.yh-weapon.dark .yh-help {
+  color: #e9e4d2;
+}
+
+.yh-weapon.dark .eyebrow {
+  color: #b9c08a;
+}
+
+/* The clock and the count stay readable above the gas-mask vignette. */
+.yh-weapon.dark .note,
+.yh-weapon.dark .yh-status {
+  position: relative;
+  z-index: 1;
+  color: #f2e9c8;
+}
+
+.yh-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+.panel .yh-part {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 2px rgba(75, 83, 32, 0.4);
+  color: var(--olive-900);
+  font-weight: 700;
+  text-align: start;
+}
+
+.yh-weapon.dark .yh-part {
+  background: #2c3325;
+  box-shadow: inset 0 0 0 2px #444d36;
+  color: #c9c3ad;
+}
+
+.yh-weapon.dark .yh-part.felt {
+  background: #4b5638;
+  color: #fff6d8;
+}
+
+.panel .yh-part.taken {
+  opacity: 0.35;
+}
+
+.panel .yh-part.wrong {
+  box-shadow: inset 0 0 0 3px var(--stamp);
+}
+
+.yh-tray {
+  min-height: 1.4em;
+  letter-spacing: 4px;
+  color: #f2c94c;
+}
+
+.yh-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 22% 28% at 34% 48%, transparent 60%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(ellipse 22% 28% at 66% 48%, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+  box-shadow: inset 0 0 60px 30px rgba(0, 0, 0, 0.75);
+  mix-blend-mode: multiply;
+}
+
+.yh-question {
+  position: relative;
+  z-index: 2;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f2c94c;
+  color: #1d1d12;
+}
+
+.yh-question p {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.yh-qrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.yh-qrow p {
+  width: 100%;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+
+/* ---------- B. Sandbox ---------- */
+
+.yh-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 8px;
+}
+
+.yh-sand-grid {
+  direction: ltr;
+  display: grid;
+  gap: 3px;
+  width: min(100%, 420px);
+  margin: 0 auto 6px;
+}
+
+.panel .yh-sand {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: #d9c08a;
+  background-image: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25) 1px, transparent 2px);
+  background-size: 7px 7px;
+  font-weight: 800;
+  color: #3b2f1a;
+}
+
+.panel .yh-sand.dist {
+  background-color: #cdb079;
+  background-image:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25) 1px, transparent 2px),
+    repeating-linear-gradient(35deg, rgba(90, 60, 20, 0.22) 0 2px, transparent 2px 6px);
+  background-size: 7px 7px, auto;
+}
+
+.panel .yh-sand:focus-visible {
+  outline: 3px solid #2f5d8a;
+  outline-offset: -2px;
+}
+
+.panel .yh-sand.probing {
+  background: #b9a06a;
+}
+
+.panel .yh-sand.done {
+  background: #efe2c2;
+}
+
+.panel .yh-sand.mine {
+  background: #f2c94c;
+  color: #a3271f;
+}
+
+.panel .yh-sand.boom {
+  background: #a3271f;
+  color: #fff;
+}
+
+/* ---------- C. Team minefield ---------- */
+
+.yh-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  margin: 10px 0 6px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: #b7a679;
+  background-image: repeating-linear-gradient(-30deg, rgba(120, 30, 20, 0.12) 0 6px, transparent 6px 14px);
+}
+
+.yh-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 52px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.yh-node.here {
+  box-shadow: 0 0 0 3px #f2c94c;
+}
+
+.yh-node-icon {
+  font-size: 1.4rem;
+}
+
+.yh-team {
+  position: absolute;
+  top: -14px;
+  font-size: 1.1rem;
+}
+
+.yh-gap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1 1 auto;
+  height: 40px;
+}
+
+.yh-gap.short {
+  max-width: 46px;
+}
+
+.yh-gap small {
+  position: absolute;
+  bottom: -14px;
+  font-size: 0.7rem;
+  color: #3b2f1a;
+}
+
+.yh-beam {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border-radius: 3px;
+  background: #8a5a2b;
+  box-shadow: 0 2px 0 #4d3216;
+}
+
+.yh-beam.long {
+  background: #6d4520;
+}
+
+.panel .yh-held,
+.panel .yh-npc {
+  margin: 4px 0;
+  font-size: 0.92rem;
+}
+
+.panel .yh-npc {
+  font-weight: 700;
+  color: #2f5d8a;
+}
+
+.yh-signs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.panel .yh-sign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 2px rgba(75, 83, 32, 0.45);
+  color: var(--olive-900);
+  font-weight: 700;
+  text-align: start;
+}
+
+.yh-sign-icon {
+  font-size: 1.3rem;
+}
+
+.panel .yh-talk {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Aerial photo ---------- */
+
+.panel .yh-ask {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.yh-photo {
+  position: relative;
+  width: min(100%, 460px);
+  margin: 0 auto 6px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.yh-photo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.yh-photo-cells {
+  direction: ltr;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.panel .yh-photo-cell {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+}
+
+.panel .yh-photo-cell:hover,
+.panel .yh-photo-cell:focus-visible {
+  background: rgba(242, 201, 76, 0.25);
+  outline: none;
+}
+
+.panel .yh-photo-cell.ok {
+  background: rgba(63, 122, 50, 0.45);
+}
+
+.panel .yh-photo-cell.no {
+  background: rgba(163, 39, 31, 0.45);
+}
+
+/* ---------- Maze ---------- */
+
+.yh-maze-grid {
+  direction: ltr;
+  display: grid;
+  gap: 2px;
+  width: min(100%, 360px);
+  margin: 6px auto;
+}
+
+.yh-wall {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: #3b3a35;
+}
+
+.panel .yh-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 3px;
+  background: #fbf8ee;
+  font-size: 0.85rem;
+}
+
+.panel .yh-cell.path {
+  background: #9fb3e0;
+}
+
+.panel .yh-cell.head {
+  background: #2f5d8a;
+  color: #fff;
+}
+
+/* ---------- Tzukon (walk) ---------- */
+
+.yh-hill {
+  position: relative;
+  height: 120px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: linear-gradient(to top, #c9b48a 0 18%, transparent 18%), linear-gradient(to bottom, #2a3550, #485a80);
+  overflow: hidden;
+}
+
+.yh-hill::before {
+  content: '';
+  position: absolute;
+  inset-inline: 6%;
+  bottom: 0;
+  height: 78%;
+  background: #a4895a;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+
+.yh-walker {
+  position: absolute;
+  bottom: 8%;
+  font-size: 1.5rem;
+  transition: inset-inline-start 0.2s ease, bottom 0.2s ease;
+}
+
+.yh-tzukon.warn {
+  animation: yh-warn 0.4s ease;
+}
+
+@keyframes yh-warn {
+  0%, 100% { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+  50% { box-shadow: 0 0 0 6px var(--stamp), 0 24px 60px rgba(0, 0, 0, 0.45); }
+}
+
+.panel .yh-step {
+  min-width: 160px;
+  padding: 14px 24px;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+
+.panel .yh-big {
+  margin: 4px 0;
+  font-family: 'Secular One', 'Heebo', sans-serif;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+/* ---------- Endurance hold ---------- */
+
+.yh-weight {
+  position: relative;
+  width: 70px;
+  height: 140px;
+  margin: 8px auto;
+  border-radius: 8px;
+  background: #e7dcc0;
+  box-shadow: inset 0 0 0 2px #7d6c3f;
+  overflow: hidden;
+}
+
+.yh-weight-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #a3271f, #e07a2a);
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+  transition: transform 0.1s linear;
+}
+
+.panel .yh-holdbtn {
+  min-width: 180px;
+  padding: 16px 24px;
+  font-size: 1.15rem;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.panel .yh-holdbtn.on {
+  background: var(--olive-900);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--olive-900);
+}
+
+/* ---------- D. Plane, map, cube ---------- */
+
+.yh-sky {
+  width: min(60vw, 200px);
+  margin: 4px auto 8px;
+}
+
+.yh-sky svg {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.yh-rose {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 380px);
+  margin: 0 auto;
+}
+
+.yh-rose .bag-item {
+  justify-content: center;
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 8px 4px;
+}
+
+.yh-rose-mid {
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+}
+
+.yh-map {
+  width: min(100%, 380px);
+  margin: 6px auto;
+}
+
+.yh-map-cols,
+.yh-map-grid {
+  display: grid;
+  grid-template-columns: 22px repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.yh-map-cols span,
+.yh-map-row {
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--olive-900);
+}
+
+.yh-map-grid {
+  background-image: linear-gradient(135deg, transparent 45%, rgba(47, 93, 138, 0.25) 45% 52%, transparent 52%);
+}
+
+.panel .yh-map-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: rgba(214, 222, 186, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(75, 83, 32, 0.35);
+}
+
+.panel .yh-map-cell:hover,
+.panel .yh-map-cell:focus-visible {
+  background: #f2c94c;
+  outline: none;
+}
+
+.yh-cube.target {
+  width: min(42vw, 150px);
+  margin: 4px auto 8px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.yh-cube svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+}
+
+.yh-cubes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.panel button.yh-cube {
+  position: relative;
+  padding: 18px 6px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 2px rgba(75, 83, 32, 0.45);
+}
+
+.panel button.yh-cube:hover,
+.panel button.yh-cube:focus-visible {
+  background: #fff;
+  outline: none;
+}
+
+.yh-cube .choice-key {
+  position: absolute;
+  top: 4px;
+  inset-inline-start: 4px;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Results ---------- */
+
+.yh-results .result-grid {
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.yh-results .result-tile {
+  padding: 6px 4px;
+  border-radius: 8px;
+}
+
+.yh-results .result-tile strong {
+  font-size: 1.25rem;
+}
+
+.yh-results .result-tile span {
+  font-size: 0.72rem;
+}
+
+.yh-results .result-tile:not(.dim) {
+  box-shadow: 0 0 0 3px #f2c94c;
+}
+
+.yh-outcome {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #efe6cf;
+  box-shadow: inset 0 0 0 2px rgba(163, 39, 31, 0.45);
+}
+
+.yh-outcome.pass {
+  box-shadow: inset 0 0 0 2px rgba(63, 122, 50, 0.7);
+}
+
+.yh-outcome-bib {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--olive-700);
+}
+
+.yh-outcome > strong {
+  display: block;
+  font-family: 'Secular One', 'Heebo', sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--olive-900);
+}
+
+.yh-iw {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #efe6cf;
+}
+
+.yh-iw p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+  .yh-keys {
+    grid-template-columns: 1fr;
+  }
+
+  .yh-symbols {
+    grid-template-columns: 1fr;
+  }
+
+  .yh-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yh-signs {
+    grid-template-columns: 1fr;
+  }
+
+  .yh-node {
+    width: 34px;
+    height: 44px;
+  }
+
+  .yh-node-icon {
+    font-size: 1.1rem;
+  }
+
+  .yh-cubes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel .actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* On touch screens the shared mute button sits over the top of the panels: hide it while a panel is open (M still
+   works, and it is back as soon as the panel closes). */
+@media (pointer: coarse) {
+  body:has(#panel-layer:not([hidden])) #mute-button {
+    display: none;
+  }
+}
+
+/* Phones: some day labels are long ("בהל״צ · טירונות הנדסה קרבית"), so the label wraps and the objective box keeps
+   clear of the clock box. */
+@media (max-width: 640px) {
+  .clock .day {
+    display: inline-block;
+    max-width: 74px;
+    direction: rtl;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    vertical-align: middle;
+    white-space: normal;
+  }
+
+  .objective {
+    max-width: calc(100% - 172px);
+  }
+}

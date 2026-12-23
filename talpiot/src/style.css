@@ -1,0 +1,627 @@
+/* מיון תלפיות: on top of the shared game styles, the pilot-path screens and the mt-* test look. */
+
+body {
+  background: #0b1226;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.tp-logo {
+  background: linear-gradient(140deg, #3a4fb0, #16205a);
+  box-shadow: 0 10px 30px rgba(70, 90, 210, 0.45);
+  font-size: 2rem;
+}
+
+/* Math inside Hebrew questions. */
+.tp-m {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+  font-size: 1.12em;
+  white-space: nowrap;
+  color: #ffe8a3;
+}
+
+.tp-m sup {
+  font-size: 0.7em;
+}
+
+.tp-q {
+  line-height: 1.7;
+}
+
+.tp-tag-note {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 200, 87, 0.12);
+  color: #ffd27a;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.tp-show {
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: #24406b;
+  color: #fff;
+  font: 800 1.6rem 'Heebo', sans-serif;
+  letter-spacing: 0.06em;
+  white-space: pre;
+}
+
+/* Full-screen cards. */
+.pp-screen.tp-screen {
+  overflow-y: auto;
+  align-items: flex-start;
+  background: radial-gradient(1200px 700px at 50% 15%, #1d2a63 0%, #0a1024 72%);
+}
+
+.tp-card {
+  display: grid;
+  gap: 10px;
+  width: min(860px, 100%);
+  margin: auto;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(8, 12, 32, 0.78);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(150, 170, 255, 0.2);
+}
+
+.tp-card .pp-title,
+.tp-card .pp-sub,
+.tp-card .pp-list {
+  margin: 0;
+}
+
+.tp-card > .pp-btn {
+  justify-self: start;
+}
+
+.tp-steps {
+  line-height: 1.55;
+}
+
+a.tp-link {
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.tp-label {
+  margin: 4px 0 0;
+  color: #9fb0d3;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.tp-warn {
+  min-height: 1.3em;
+  margin: 0;
+  color: #ffd27a;
+  font-weight: 700;
+}
+
+/* The timeline of grade 12. */
+.tp-timeline {
+  display: grid;
+  gap: 6px;
+}
+
+.tp-tl-grid {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 4px 2px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tp-tl-month {
+  grid-row: 1;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(160, 190, 255, 0.25);
+  color: #9fb0d3;
+  font-size: clamp(0.62rem, 1.7vw, 0.8rem);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tp-tl-bar {
+  overflow: hidden;
+  padding: 3px 4px;
+  border-radius: 6px;
+  background: rgba(78, 161, 255, 0.16);
+  color: #c9d6f5;
+  font-size: clamp(0.6rem, 1.7vw, 0.78rem);
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-tl-bar.past {
+  opacity: 0.55;
+}
+
+.tp-tl-bar.on {
+  background: #f2c94c;
+  color: #1a1404;
+  box-shadow: 0 0 0 2px rgba(242, 201, 76, 0.35);
+}
+
+.tp-tl-note {
+  margin: 0;
+  color: #8796bb;
+  font-size: 0.78rem;
+}
+
+/* Forms (trends, exceptional request). */
+.tp-form {
+  display: grid;
+  gap: 8px;
+}
+
+.tp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #1b2740;
+  color: #e8eefc;
+  font: 700 0.95rem 'Heebo', sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(160, 190, 255, 0.25);
+  text-align: start;
+}
+
+.tp-chip:hover {
+  box-shadow: inset 0 0 0 2px #4ea1ff;
+}
+
+.tp-chip.on {
+  background: #2f6d5c;
+  box-shadow: inset 0 0 0 2px #5be0a8;
+}
+
+.tp-chip-box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+}
+
+/* The phone while waiting. */
+.tp-phone {
+  display: grid;
+  gap: 10px;
+  width: min(380px, 100%);
+  margin: auto;
+  padding: 14px;
+  border-radius: 28px;
+  background: #0f1426;
+  box-shadow: 0 0 0 6px #1d2440, 0 20px 60px rgba(0, 0, 0, 0.6);
+  color: #e9edf7;
+}
+
+.tp-phone-head {
+  display: grid;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #1b2340;
+}
+
+.tp-phone-head small {
+  color: #9fb0d3;
+}
+
+.tp-weeks {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+
+.tp-weeks span {
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9fb0d3;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tp-weeks span.done {
+  background: #2f6d5c;
+  color: #e9fff5;
+}
+
+.tp-phone-feed {
+  display: grid;
+  gap: 8px;
+  min-height: 140px;
+  align-content: start;
+}
+
+.tp-phone-fact {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(242, 201, 76, 0.1);
+  color: #f6dc8c;
+  font-size: 0.85rem;
+}
+
+.tp-sms {
+  color: #1a1a1a;
+}
+
+/* The tension meter on the corridor scene. */
+.tp-meter {
+  position: absolute;
+  top: 58px;
+  inset-inline-end: 18px;
+  display: grid;
+  gap: 4px;
+  width: min(200px, 44vw);
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(10, 16, 28, 0.8);
+  color: #fff;
+}
+
+.tp-meter small {
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.tp-meter .tp-meter-note {
+  color: #9fb0d3;
+  font-weight: 500;
+  font-size: 0.68rem;
+}
+
+.tp-meter span {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.tp-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #e0644f;
+  transition: width 0.4s ease;
+}
+
+.tp-meter i.low {
+  background: #7fd18b;
+}
+
+/* Task 2: the reasoning chain. */
+.tp-slots {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 24px;
+}
+
+.tp-slots li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #8796bb;
+  line-height: 1.45;
+}
+
+.tp-slots li.filled {
+  background: #1f3358;
+  color: #eef3ff;
+}
+
+.tp-slots li.good {
+  background: #17573f;
+  color: #eafff4;
+}
+
+.tp-cards {
+  display: grid;
+  gap: 6px;
+}
+
+.tp-card-btn {
+  text-align: start;
+}
+
+.tp-card-btn .mt-text {
+  text-align: start;
+  line-height: 1.45;
+}
+
+.tp-card-btn.on {
+  opacity: 0.55;
+  box-shadow: inset 0 0 0 2px #5be0a8;
+}
+
+/* Task 3: as many uses as possible. */
+.tp-label-warn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 200, 87, 0.14);
+  color: #ffd27a;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.tp-label-warn.small {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+}
+
+.tp-bike {
+  justify-self: center;
+  font-size: clamp(3rem, 10vw, 5rem);
+  line-height: 1;
+}
+
+.tp-quiet {
+  justify-self: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(180, 140, 255, 0.18);
+  color: #e2d4ff;
+  font-weight: 700;
+  animation: tp-pulse 1s ease-in-out infinite;
+}
+
+@keyframes tp-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.tp-feed {
+  display: grid;
+  gap: 6px;
+  min-height: 150px;
+  align-content: start;
+}
+
+.tp-bubble {
+  display: grid;
+  justify-self: start;
+  max-width: 92%;
+  padding: 6px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #1f2c4d;
+  color: #eef3ff;
+  animation: pp-fade 0.3s ease both;
+}
+
+.tp-bubble small {
+  color: #9fb0d3;
+  font-weight: 700;
+}
+
+.tp-bubble.me {
+  justify-self: end;
+  border-radius: 14px 14px 4px 14px;
+  background: #2f6d5c;
+}
+
+.tp-bubble.me small {
+  color: #c4f3df;
+}
+
+.tp-bubble.muted {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.tp-bubble.quiet-said {
+  background: #4a3a7a;
+}
+
+.tp-offer {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tp-offer small {
+  color: #9fb0d3;
+  font-weight: 700;
+}
+
+.tp-storm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-storm-actions .pp-btn {
+  flex: 1 1 180px;
+  padding-inline: 14px;
+}
+
+.pp-btn.tp-alt {
+  background: #7cc4ff;
+}
+
+.pp-btn.tp-room {
+  background: #c9b2ff;
+}
+
+/* The committee. */
+.tp-table {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  gap: 4px;
+  padding: 18px 10px;
+  border-radius: 60px;
+  background: linear-gradient(180deg, #6b4a2e, #4a321e);
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.2);
+}
+
+.tp-seat {
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  line-height: 1;
+}
+
+.tp-seat.empty {
+  padding: 2px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #f2c94c;
+  animation: tp-pulse 1.6s ease-in-out infinite;
+}
+
+.tp-empty-note {
+  margin: 0;
+  color: #f2c94c;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tp-gauge {
+  display: grid;
+  gap: 6px;
+}
+
+.tp-g-row,
+.tp-g-total {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) 1fr 3.2rem;
+  align-items: center;
+  gap: 8px;
+  color: #cfd8ef;
+}
+
+.tp-g-row small,
+.tp-g-total small {
+  font-weight: 700;
+}
+
+.tp-g-row b,
+.tp-g-total b {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-g-track {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.tp-g-track.big {
+  height: 20px;
+  overflow: visible;
+}
+
+.tp-g-track i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4ea1ff, #7cc4ff);
+  transition: width 0.6s ease;
+}
+
+.tp-g-track i.over {
+  background: linear-gradient(90deg, #2fae7a, #5be0a8);
+}
+
+.tp-g-line {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  border-radius: 2px;
+  background: #f2c94c;
+}
+
+.tp-g-total {
+  padding-top: 6px;
+  border-top: 1px solid rgba(160, 190, 255, 0.2);
+}
+
+/* The signing moment. */
+.tp-doc {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f4efe0;
+  color: #2a2d1d;
+  line-height: 1.6;
+}
+
+.tp-doc p {
+  margin: 4px 0;
+  font-weight: 600;
+}
+
+.tp-doc p:last-child {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #5a5a4a;
+}
+
+/* The key hints mean nothing on a touch screen. */
+@media (pointer: coarse) {
+  .tp-keys-note {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  /* The brainstorm header: the title on its own line, the counts and the clock under it. */
+  .tp-storm .mt-head {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .tp-storm .mt-head b {
+    flex-basis: 100%;
+  }
+
+  .tp-g-row,
+  .tp-g-total {
+    grid-template-columns: minmax(0, 7.5rem) 1fr 2.8rem;
+    font-size: 0.85rem;
+  }
+
+  .tp-meter {
+    top: 54px;
+    inset-inline-end: 10px;
+  }
+
+  .tp-chip {
+    font-size: 0.88rem;
+  }
+}

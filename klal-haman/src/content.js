@@ -2,7 +2,7 @@
 //
 // Sources (report "מיון כלל חמן 2026", research 20.11.2026):
 // - Official (mitgaisim, the כלל חמ״ן page of 15.05.2024; "מיונים לפי זכאויות" 21.11.2024; role pages אתרוג, אניגמה,
-//   חוקר/ת מודיעין חזותי, סיגינט): who is invited, the online format, interview → extra stages → security
+//   חוקר/ת מודיעין חזותי, סיגיט, אופק, ערבית): who is invited, the online format, interview → extra stages → security
 //   investigation, SMS to those who don't pass.
 // - News (ice, 15.12.2025): from the August 2026 cycle, sorting starts earlier, in parallel, by the end of grade 11.
 // - Testimonies (Stips, 2023 – early 2026, anonymous): short tests at home, a long test session, the
@@ -133,9 +133,9 @@ export const BACKGROUND = [
 /** The tracks the stage can place you in. `src` says how sure the requirements are. */
 export const TRACKS = {
   sigint: {
-    name: 'מסלול סיגינט (8200)',
-    src: 'רשמי (מתגייסים, נקרא 11.2026)',
-    lines: ['פרופיל 25, דפ״ר 60, 10 יחידות מחשבים.', 'שנת קבע. 8200 לא מפרסמת את התפקידים עצמם.'],
+    name: 'מסלול סיגיט',
+    src: 'רשמי (מתגייסים, נקרא 12.2026)',
+    lines: ['פרופיל 25, דפ״ר 60, הנדסת תוכנה (10 יחידות) ועוד 5 יחידות במגמה מדעית.', 'תפקידי DevOps ביחידה טכנולוגית של חיל המודיעין (הדף לא מציין איזו). קורס של כחודשיים וחצי ושנת קבע.'],
   },
   enigma: {
     name: 'אניגמה · מודיעיני ייחודי',
@@ -154,13 +154,13 @@ export const TRACKS = {
   },
   ofek: {
     name: 'אופק · ערבית או פרסית מאפס',
-    src: 'אתר הכנה',
-    lines: ['לומדים ערבית או פרסית לרמה קרובה לשפת אם, ואחר כך איסוף, תרגום וניתוח במשמרות.', 'לפי אתרי הכנה: קורס טרום־צבאי של כחמישה חודשים.'],
+    src: 'רשמי (מתגייסים, נקרא 12.2026)',
+    lines: ['לומדים ערבית או פרסית בלי רקע מוקדם, ואחר כך סינון וניתוח של דיווחי מודיעין.', 'קורס טרום־צבאי של כחמישה חודשים בבסיס סגור בדרום. בנות משרתות 32 חודשים.'],
   },
   arabic: {
-    name: 'מסלול ערבית מאוחד',
-    src: 'אתר הכנה (29.08.2026)',
-    lines: ['5 יחידות ערבית, דפ״ר 50, עברית 7.', 'מוביל לתפקידי איסוף ותרגום.'],
+    name: 'מסלול ערבית אחוד',
+    src: 'רשמי (מתגייסים, נקרא 12.2026)',
+    lines: ['5 יחידות ערבית, פרופיל 25, דפ״ר 50, עברית 7.', 'מבחנים מקצועיים, ריאיון ומבחני השמה, ואחרי הטירונות הכשרה של כחמישה חודשים.'],
   },
 };
 

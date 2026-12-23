@@ -91,6 +91,48 @@ export const ACHIEVEMENTS = [
   { id: 'madag-done', group: 'madag', icon: '🏃', title: 'יום בווינגייט', desc: 'סיימת את יום מיון מדא״ג וקיבלת תשובה.', points: 5 },
   { id: 'madag-placed', group: 'madag', icon: '🏋️', title: 'מדא״ג', desc: 'עברת את מיון מדריכי הכושר הקרבי.', points: 4 },
   { id: 'madag-beep', group: 'madag', icon: '📈', title: 'עוד מקצה', desc: 'רצת 12 מקצים ומעלה מעבר לרף בביפ.', points: 2 },
+
+  { id: 'yahalom-done', group: 'yahalom', icon: '💎', title: 'עד המסדר', desc: 'סיימת גיבוש יהל״ם או מורן בלי לפרוש וקיבלת תשובה.', points: 4 },
+  { id: 'yahalom-in', group: 'yahalom', icon: '🧨', title: 'אין דרך חזרה', desc: 'התקבלת ליהל״ם, ללוחמות יהל״ם, למורן או לרוכב שמיים.', points: 5 },
+  { id: 'yahalom-honest', group: 'yahalom', icon: '🔦', title: 'טעיתי ותיקנתי', desc: 'טעית בפירוק בחושך, ובראיון אמרת שעצרת, הודית ותיקנת.', points: 2 },
+
+  { id: 'madatz-done', group: 'madatz', icon: '🪂', title: 'לילה במרום', desc: 'הגעת לסוף מיון מדריכי הצניחה (כולל חזרה מהשער או ויתור במגדל).', points: 4 },
+  { id: 'madatz-placed', group: 'madatz', icon: '🟥', title: 'מדריך/ת צניחה', desc: 'עברת את המיון בבסיס מרום ואת ירפ״א.', points: 4 },
+  { id: 'madatz-tower', group: 'madatz', icon: '🗼', title: '12 מטר בניסיון הראשון', desc: 'קפצת מהמגדל בפקודה, בלי היסוס ובלי לקפוץ מוקדם.', points: 3 },
+
+  { id: 'lochem-yami-done', group: 'lochem-yami', icon: '⚓', title: 'SMS מחיל הים', desc: 'סיימת את גיבוש לוחם ימי (או יצאת ממנו) וקיבלת תשובה.', points: 4 },
+  { id: 'lochem-yami-knots', group: 'lochem-yami', icon: '🪢', title: 'קשר הצלה בעיניים עצומות', desc: 'הוצאת את הדלי מהמעגל הבוער בכל ארבעת הקשרים, בלי טעות אחת.', points: 3 },
+  { id: 'lochem-yami-snapir', group: 'lochem-yami', icon: '🤿', title: 'מתחת למים', desc: 'התרת את הקשר במסכה המושחרת בגיבוש סנפיר/ילת״ם.', points: 3 },
+
+  { id: 'argaman-done', group: 'argaman', icon: '🟣', title: 'מלש״ב יקר, שובצת', desc: 'הגעת לסוף מיון פלגת ארגמן (כולל ויתור).', points: 4 },
+  { id: 'argaman-placed', group: 'argaman', icon: '🧩', title: 'יש תפקיד', desc: 'קיבלת שיבוץ לתחום וליחידה בארגמן.', points: 3 },
+  { id: 'argaman-first', group: 'argaman', icon: '🎯', title: 'בדיוק מה שביקשתי', desc: 'שובצת לתחום וליחידה שדירגת ראשונים.', points: 3 },
+
+  { id: 'teufa-done', group: 'teufa', icon: '🛩️', title: 'ארבע שעות מול המסך', desc: 'הגעת לסוף מיון אשכול התעופה וקיבלת תשובה (כולל יציאה מוקדמת).', points: 4 },
+  { id: 'teufa-placed', group: 'teufa', icon: '🗼', title: 'יש תפקיד באשכול', desc: 'שובצת לבקרה אווירית, לפקחות טיסה או להדרכת סימולטור.', points: 4 },
+  { id: 'teufa-radar', group: 'teufa', icon: '📡', title: 'עין של בקר/ית', desc: 'במבחן מסך המכ״ם החזרת את הפריטים למקומם בדיוק של 85% ומעלה.', points: 2 },
+
+  { id: 'metzah-done', group: 'metzah', icon: '🔎', title: 'יום בתיק', desc: 'סיימת את יום המיון לחוקרי מצ״ח וקיבלת תשובה.', points: 5 },
+  { id: 'metzah-placed', group: 'metzah', icon: '🕵️', title: 'חוקר/ת מצ״ח', desc: 'נמצאת מתאים/ה והמשכת לגיוס כחוקר/ת פלילי/ת.', points: 4 },
+  { id: 'metzah-file', group: 'metzah', icon: '📂', title: 'שום סתירה לא ברחה', desc: 'מצאת את שלוש הסתירות בתיק בלי אף סימון שגוי.', points: 2 },
+
+  { id: 'talpiot-done', group: 'talpiot', icon: '🧮', title: 'עד הסוף', desc: 'סיימת את מיון תלפיות וקיבלת תשובה.', points: 5 },
+  { id: 'talpiot-accepted', group: 'talpiot', icon: '🎓', title: 'חניך/ת תלפיות', desc: 'הוועדה קיבלה אותך לתכנית תלפיות.', points: 4 },
+  { id: 'talpiot-recovered', group: 'talpiot', icon: '🔁', title: 'טעיתי ותיקנתי', desc: 'בדיון הקבוצתי הודית בטעות בחישוב והצעת תיקון.', points: 2 },
+
+  { id: 'havatzalot-done', group: 'havatzalot', icon: '🌸', title: 'מיון בתוך מיון', desc: 'הגעת לסוף מיון חבצלות וקיבלת תשובה.', points: 5 },
+  { id: 'havatzalot-accepted', group: 'havatzalot', icon: '🎓', title: 'חניך/ת חבצלות', desc: 'התקבלת לתוכנית חבצלות וחתמת על ההתחייבות.', points: 4 },
+  { id: 'havatzalot-doubt', group: 'havatzalot', icon: '🔍', title: 'שינית הערכה מול מידע חדש', desc: 'בדינמיקה הקבוצתית עצרת לבדוק שוב כשהגיע כרטיס שסותר את ההחלטה.', points: 2 },
+
+  { id: 'psagot-done', group: 'psagot', icon: '📈', title: 'עד הוועדה', desc: 'הגעת לסוף מיון פסגות וקיבלת תשובה (כולל ביטול).', points: 4 },
+  { id: 'psagot-accepted', group: 'psagot', icon: '🎓', title: 'חניך/ת פסגות', desc: 'עברת את כל הוועדות והגעת ליום החיול.', points: 5 },
+  { id: 'psagot-patient', group: 'psagot', icon: '✉️', title: 'קודם אישור בכתב', desc: 'לא שילמת מקדמה לאוניברסיטה לפני האישור הסופי.', points: 2 },
+
+  { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
+  { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
+  { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },
+  { id: 'bakum-ezer', group: 'bakum', icon: '🩸', title: 'נרשמת לעזר מציון', desc: 'הצטרפת למאגר תורמי מח העצם בתחנת הרשות.', points: 2 },
+
   { id: 'yechatiyot-flagged', group: 'yechatiyot', icon: '🔖', title: 'מאותר', desc: 'הגעת לגיבוש עם סימון מגיבוש הצנחנים.', points: 1 },
 
   { id: 'gibbush-done', group: 'gibbush-tayis', icon: '✈️', title: 'חמישה ימים בחצרים', desc: 'סיימת את גיבוש הטיס.', points: 6 },

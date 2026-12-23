@@ -46,6 +46,7 @@ export default defineConfig({
         atuda: page('./atuda/index.html'),
         tzameret: page('./tzameret/index.html'),
         nayad: page('./nayad/index.html'),
+        avchon: page('./avchon/index.html'),
         bakum: page('./bakum/index.html'),
         calculator: page('./calculator/index.html'),
         interviewWeek: page('./interview-week/index.html'),

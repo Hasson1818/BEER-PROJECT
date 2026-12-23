@@ -45,6 +45,7 @@ export default defineConfig({
         'hevi-bidur': page('./hevi-bidur/index.html'),
         atuda: page('./atuda/index.html'),
         tzameret: page('./tzameret/index.html'),
+        nayad: page('./nayad/index.html'),
         bakum: page('./bakum/index.html'),
         calculator: page('./calculator/index.html'),
         interviewWeek: page('./interview-week/index.html'),

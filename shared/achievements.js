@@ -148,6 +148,10 @@ export const ACHIEVEMENTS = [
   { id: 'tzameret-accepted', group: 'tzameret', icon: '🎓', title: 'התקבלת לצמרת', desc: 'עברת את התחנות, את הסף של ספטמבר ואת המיון הצבאי.', points: 4 },
   { id: 'tzameret-listen', group: 'tzameret', icon: '👂', title: 'עד סוף המשפט', desc: 'שש דלתות, ולא קטעת אף אחד באמצע.', points: 2 },
 
+  { id: 'nayad-done', group: 'nayad', icon: '🚙', title: 'יומיים ליד הרכב', desc: 'עברת את גיבוש ניוד מבצעי, עד לתשובה.', points: 5 },
+  { id: 'nayad-placed', group: 'nayad', icon: '🛞', title: 'אפשר לסמוך עליך', desc: 'התקבלת ליחידת הניוד 444 או לניוד ההרים בחרמון.', points: 4 },
+  { id: 'nayad-bench', group: 'nayad', icon: '🔧', title: 'כאילו לא היית פה', desc: 'במבחן הטכני בנית את כל המכלול, והחזרת את כל שבעת החלקים בדיוק למקום.', points: 2 },
+
   { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
   { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
   { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },

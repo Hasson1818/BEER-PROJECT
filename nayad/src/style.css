@@ -1,0 +1,1595 @@
+/* גיבוש ניוד מבצעי: on top of the shared game styles and the pilot-path screens. Dust and diesel: dark brown, sand, and the
+   yellow of a wheel chock. The shared styles load after this file, so whatever changes a shared class names both classes. */
+
+body {
+  background: #17120d;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.pp-screen.ny-screen {
+  align-items: flex-start;
+  background: radial-gradient(1100px 640px at 50% 0%, #4a3a26 0%, #1b150f 72%);
+  color: #f6eddd;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* The clock and the objective would show through the full-screen cards. */
+body:has(.ny-screen, .kh-room-screen) #hud {
+  visibility: hidden;
+}
+
+/* Between two screens of the gibbush: a dark evening, not the bedroom at home. */
+body.ny-away {
+  background: radial-gradient(1100px 640px at 50% 0%, #4a3a26 0%, #1b150f 72%) #1b150f;
+}
+
+body.ny-away :is(#game, #hud, #touch-controls) {
+  visibility: hidden;
+}
+
+.ny-screen button {
+  border: 0;
+}
+
+.ny-screen .pp-eyebrow {
+  color: #f2b134;
+}
+
+.ny-screen .pp-sub,
+.ny-screen .pp-note {
+  color: #d6c6a8;
+}
+
+.ny-screen .pp-list {
+  color: #f6eddd;
+}
+
+.ny-screen .pp-btn {
+  background: #f2b134;
+  color: #241a08;
+}
+
+.ny-screen .pp-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f6eddd;
+  box-shadow: inset 0 0 0 1.5px rgba(246, 237, 221, 0.35);
+}
+
+.ny-screen .pp-intro {
+  padding: clamp(14px, 3vw, 26px);
+  border-radius: 16px;
+  background: rgba(27, 21, 14, 0.94);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(242, 177, 52, 0.22);
+}
+
+.ny-card {
+  display: grid;
+  gap: 12px;
+  width: min(860px, 100%);
+  min-width: 0;
+  margin: auto;
+  padding: clamp(14px, 3vw, 26px);
+  border-radius: 16px;
+  background: rgba(27, 21, 14, 0.94);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(242, 177, 52, 0.22);
+}
+
+.ny-card > * {
+  min-width: 0;
+}
+
+.ny-card .pp-sub,
+.ny-card .pp-eyebrow,
+.ny-card .pp-title {
+  margin-bottom: 0;
+}
+
+.ny-card .pp-intro {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ny-small {
+  margin: 0;
+  color: #d6c6a8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ny-go {
+  justify-self: center;
+}
+
+/* Numbered choices. */
+.ny-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.mt-choice.ny-choice {
+  width: 100%;
+  background: #3d3122;
+  color: #f6eddd;
+  box-shadow: inset 0 0 0 1px rgba(246, 237, 221, 0.2);
+}
+
+.mt-choice.ny-choice:hover:not(:disabled),
+.mt-choice.ny-choice:focus-visible {
+  background: #554326;
+  box-shadow: inset 0 0 0 2px #f2b134;
+  outline: none;
+}
+
+.mt-choice.ny-choice .mt-text {
+  text-align: start;
+  line-height: 1.4;
+}
+
+.mt-choice.ny-choice:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.mt-choice.ny-choice.good {
+  background: #1d7a50;
+  opacity: 1;
+}
+
+.mt-choice.ny-choice.bad {
+  background: #8a2f26;
+  opacity: 1;
+}
+
+.ny-screen :focus-visible {
+  outline: 3px solid #ffd98a;
+  outline-offset: 2px;
+}
+
+/* ---------- The frame of the 3D moments ---------- */
+
+.pp-screen.ny-full {
+  align-items: stretch;
+}
+
+.ny-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(1120px, 100%);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.ny-stage:not(.is-on) {
+  justify-content: center;
+}
+
+.ny-stage > [hidden] {
+  display: none;
+}
+
+.ny-stage.is-on {
+  height: 100%;
+}
+
+.ny-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.ny-head .pp-eyebrow,
+.ny-head .pp-title {
+  margin: 0;
+}
+
+.ny-head .pp-title {
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+}
+
+.ny-rule {
+  margin: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #f2b134;
+  color: #241a08;
+  font-weight: 800;
+}
+
+.ny-rule[data-kind='silent'] {
+  background: #b8443a;
+  color: #fff;
+}
+
+.ny-rule[data-kind='one'] {
+  background: #e0d2b2;
+}
+
+.ny-rule[data-kind='all'] {
+  background: #7fc7ae;
+}
+
+.ny-rule[data-kind='done'] {
+  background: #1d7a50;
+  color: #fff;
+}
+
+.ny-viewport {
+  position: relative;
+  flex: 1 1 300px;
+  min-height: 230px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0f0c08;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(242, 177, 52, 0.2);
+}
+
+.ny-view,
+.ny-view > canvas,
+.ny-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ny-view > canvas {
+  display: block;
+  touch-action: none;
+}
+
+.ny-layer {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ny-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ny-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.ny-dots[hidden] {
+  display: none;
+}
+
+.ny-dots i {
+  width: 22px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(20, 15, 8, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.ny-dots i.on {
+  background: #f2b134;
+}
+
+.ny-dots i.done {
+  background: #2fa56c;
+}
+
+.ny-strip {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  margin: 0;
+  padding: 0 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+  counter-reset: ny;
+}
+
+.ny-strip li {
+  flex: 1 0 auto;
+  counter-increment: ny;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d6c6a8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ny-strip li::before {
+  content: counter(ny) ' · ';
+}
+
+.ny-strip li.on {
+  background: #f2b134;
+  color: #241a08;
+}
+
+.ny-strip li.done {
+  background: rgba(47, 165, 108, 0.35);
+  color: #dff5e8;
+}
+
+.ny-panel {
+  display: grid;
+  flex: none;
+  gap: 8px;
+  align-content: start;
+  min-height: 136px;
+  padding: 10px 14px 12px;
+  border-radius: 14px;
+  background: rgba(27, 21, 14, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(242, 177, 52, 0.2);
+}
+
+.ny-panel > * {
+  min-width: 0;
+}
+
+.ny-say {
+  margin: 0;
+  color: #fff7e8;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Labels, bubbles and buttons that follow points of the world. */
+.ny-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+.ny-label {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(20, 15, 8, 0.72);
+  color: #fff7e8;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.ny-label.ny-bubble {
+  max-width: min(250px, 58vw);
+  padding: 7px 13px;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: #241a08;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  font-size: 0.98rem;
+  line-height: 1.3;
+  white-space: normal;
+  animation: ny-pop 0.22s ease both;
+}
+
+.ny-bubble.loud {
+  background: #b8443a;
+  color: #fff;
+}
+
+.ny-label.ny-sign {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 2rem;
+}
+
+/* The hand signs: only the movement of the hands. */
+.ny-sign.is-push {
+  text-indent: 0;
+  animation: ny-pop 0.22s ease both, ny-push 0.9s ease-in-out infinite;
+}
+
+.ny-sign.is-turn {
+  animation: ny-pop 0.22s ease both, ny-turn 1.1s linear infinite;
+}
+
+.ny-sign.is-pump {
+  animation: ny-pop 0.22s ease both, ny-pump 0.7s ease-in-out infinite;
+}
+
+button.ny-spot {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ny-nut,
+.ny-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(20, 15, 8, 0.35);
+  color: #fff;
+  box-shadow: inset 0 0 0 2.5px #f2b134;
+  font: 800 1rem 'Heebo', sans-serif;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.ny-dot {
+  background: rgba(20, 15, 8, 0.12);
+  align-items: end;
+  font-size: 0.8rem;
+}
+
+.ny-dot:disabled {
+  opacity: 0.3;
+}
+
+.ny-nut.good {
+  background: rgba(29, 122, 80, 0.75);
+  box-shadow: inset 0 0 0 2.5px #8ff0b9;
+}
+
+.ny-nut.bad {
+  background: #b8443a;
+}
+
+/* ---------- The wheel ---------- */
+
+.ny-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.4fr);
+  gap: 8px;
+}
+
+.ny-tool .mt-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ny-tool-icon {
+  font-size: 1.3rem;
+}
+
+.mt-choice.ny-talk {
+  background: #58271f;
+}
+
+.ny-command {
+  display: grid;
+  gap: 6px;
+}
+
+.ny-command-title {
+  margin: 0;
+  color: #f2b134;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.ny-command-row {
+  display: grid;
+  gap: 8px;
+}
+
+.ny-command-row.is-people {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ny-command-row.is-orders {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ny-who .mt-text {
+  display: grid;
+  gap: 0;
+}
+
+.ny-who small {
+  color: #d6c6a8;
+  font-weight: 500;
+}
+
+.mt-choice.ny-who.on {
+  background: #f2b134;
+  color: #241a08;
+}
+
+.ny-who.on small {
+  color: #4a3510;
+}
+
+.mt-choice.ny-all {
+  background: #58271f;
+}
+
+.kh-timebar.ny-timebar {
+  width: 100%;
+  height: 10px;
+}
+
+.kh-timebar.ny-timebar span {
+  background: #f2b134;
+}
+
+.kh-timebar.ny-timebar.is-late span {
+  background: #ff7a5c;
+}
+
+/* ---------- The crawl ---------- */
+
+.ny-crawl-controls,
+.ny-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ny-ask[hidden],
+.ny-crawl-controls[hidden] {
+  display: none;
+}
+
+.ny-hold {
+  flex: 1 1 130px;
+  min-height: 54px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ny-hold.on {
+  filter: brightness(1.15);
+  transform: translateY(1px);
+}
+
+.ny-point {
+  flex: 1 1 130px;
+  min-height: 54px;
+}
+
+.ny-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.ny-crosshair::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: #f2b134;
+}
+
+.ny-crawl-map {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  gap: 14px;
+  width: min(320px, 72%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ny-crawl-map span {
+  flex: 1;
+  padding: 2px 0;
+  border-radius: 8px;
+  background: rgba(20, 15, 8, 0.62);
+  color: #fff7e8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ny-crawl-map[data-car='0'] span:nth-child(1),
+.ny-crawl-map[data-car='1'] span:nth-child(2) {
+  box-shadow: inset 0 0 0 2px #f2b134;
+}
+
+.ny-crawl-map i {
+  position: absolute;
+  top: -7px;
+  width: 11px;
+  height: 11px;
+  margin-inline-start: -5px;
+  border-radius: 50%;
+  background: #f2b134;
+  box-shadow: 0 0 0 2px #241a08;
+}
+
+/* ---------- Meters ---------- */
+
+.ny-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ny-meter small {
+  min-width: 48px;
+  color: #d6c6a8;
+  font-weight: 800;
+}
+
+.ny-meter span {
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ny-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #7fc7ae;
+}
+
+.ny-meter[data-kind='low'] i {
+  background: #e0644f;
+}
+
+@keyframes ny-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes ny-push {
+  50% {
+    text-indent: -16px;
+  }
+}
+
+@keyframes ny-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes ny-pump {
+  50% {
+    line-height: 0.3;
+  }
+}
+
+/* On a wide screen three or four answers sit in two columns, so the picture above stays big. */
+@media (min-width: 900px) {
+  .ny-panel > .ny-choices,
+  .ny-timed > .ny-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ny-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ny-talk {
+    grid-column: 1 / -1;
+  }
+  .ny-command-row.is-orders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pp-screen.ny-screen {
+    padding: 8px;
+  }
+  .ny-panel {
+    padding: 9px 10px 10px;
+  }
+  .ny-say {
+    font-size: 1rem;
+  }
+  .mt-choice.ny-choice {
+    padding: 7px 9px;
+    gap: 8px;
+    font-size: 0.94rem;
+  }
+  .ny-command-row {
+    gap: 6px;
+  }
+  .ny-who small {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+  .ny-who .mt-key {
+    display: none;
+  }
+  .ny-rule {
+    font-size: 0.88rem;
+    padding: 5px 12px;
+  }
+  .ny-dots {
+    display: none;
+  }
+  .ny-viewport {
+    max-height: 118vw;
+  }
+  .ny-panel {
+    flex: 1 0 auto;
+  }
+}
+
+/* On touch screens the shared mute button sits at 112 px, on top of the cards. While one of them is open it moves to the
+   corner, and the titles leave room for it. */
+@media (pointer: coarse) {
+  body:has(.ny-screen, #panel-layer:not([hidden])) #mute-button {
+    top: 8px;
+    left: 8px;
+  }
+  .ny-head,
+  .ny-screen .pp-intro > .pp-eyebrow,
+  .ny-card > .pp-eyebrow {
+    padding-inline-end: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-label.ny-bubble {
+    animation: none;
+  }
+}
+
+/* ---------- The runs ---------- */
+
+.ny-pace {
+  display: grid;
+  gap: 3px;
+}
+
+.ny-pace-track {
+  position: relative;
+  height: 20px;
+  border-radius: 99px;
+  background: linear-gradient(to left, #7a5a2c, #6b5130 45%, #7a3a2c);
+}
+
+.ny-pace-track b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  background: #2fa56c;
+}
+
+.ny-pace-track i {
+  position: absolute;
+  z-index: 1;
+  top: -4px;
+  bottom: -4px;
+  width: 8px;
+  margin-inline-start: -4px;
+  border-radius: 5px;
+  background: #fff7e8;
+  box-shadow: 0 0 0 2px #17120d;
+}
+
+.ny-pace-names {
+  display: flex;
+  justify-content: space-between;
+  color: #d6c6a8;
+  font-weight: 700;
+}
+
+.ny-pace[data-zone='low'] .ny-pace-names :first-child,
+.ny-pace[data-zone='ok'] .ny-pace-names :nth-child(2),
+.ny-pace[data-zone='high'] .ny-pace-names :last-child {
+  color: #fff;
+}
+
+.ny-hold[hidden],
+.ny-pace[hidden] {
+  display: none;
+}
+
+.ny-panel > .ny-hold {
+  flex: none;
+  width: min(420px, 100%);
+  justify-self: center;
+}
+
+/* ---------- The bench test ---------- */
+
+.ny-bench.ny-viewport {
+  display: flex;
+  background: #2a1a0c;
+}
+
+.ny-defs {
+  position: absolute;
+}
+
+.ny-board {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.ny-table {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(91deg, rgba(60, 30, 8, 0.16) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(89.4deg, rgba(255, 220, 160, 0.09) 0 3px, transparent 3px 17px),
+    linear-gradient(180deg, #a87443, #8b5a30);
+  box-shadow: inset 0 0 0 3px #5d3b1c, 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.ny-cell,
+.ny-tray-spot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff7e8;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ny-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ny-part {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+}
+
+.ny-part svg,
+.ny-tray-spot svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+}
+
+.ny-part small,
+.ny-tray-spot small {
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: rgba(20, 12, 4, 0.72);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.ny-board.has-hand .ny-cell:hover,
+.ny-cell:hover {
+  background: rgba(255, 236, 190, 0.12);
+}
+
+.ny-cell.is-held,
+.ny-tray-spot.is-held {
+  background: rgba(242, 177, 52, 0.35);
+  box-shadow: inset 0 0 0 3px #f2b134;
+}
+
+.ny-screen .ny-cell:focus-visible,
+.ny-screen .ny-tray-spot:focus-visible,
+.ny-screen .ny-hole:focus-visible,
+.ny-screen .ny-mat-all:focus-visible {
+  outline-offset: -3px;
+}
+
+.ny-cell.good {
+  background: rgba(47, 165, 108, 0.45);
+  box-shadow: inset 0 0 0 3px #8ff0b9;
+}
+
+.ny-cell.bad {
+  background: rgba(184, 68, 58, 0.5);
+  box-shadow: inset 0 0 0 3px #ff9d8c;
+}
+
+.ny-home {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  left: 50%;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: #f2b134;
+  color: #241a08;
+  font: 800 0.76rem 'Heebo', sans-serif;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ny-board.is-looking .ny-table {
+  box-shadow: inset 0 0 0 3px #f2b134, 0 0 34px rgba(242, 177, 52, 0.35);
+}
+
+.ny-board.is-looking .ny-cell {
+  pointer-events: none;
+}
+
+.ny-mat {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 320 / 200;
+  border-radius: 12px;
+  background: #3f6b4e;
+  box-shadow: inset 0 0 0 3px #2b4c37, 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.ny-board.is-looking .ny-mat {
+  opacity: 0.35;
+}
+
+.ny-mat-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ny-mat-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ny-mat-all {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
+
+.ny-hole {
+  position: absolute;
+  width: 17%;
+  aspect-ratio: 1;
+  min-width: 44px;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.ny-board.has-hand .ny-hole {
+  box-shadow: inset 0 0 0 3px rgba(242, 177, 52, 0.85);
+}
+
+.ny-board.has-hand .ny-mat-all {
+  box-shadow: inset 0 0 0 3px rgba(242, 177, 52, 0.85);
+}
+
+.ny-mat.shake {
+  animation: ny-shake 0.3s ease;
+}
+
+.ny-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #4a5056;
+  box-shadow: inset 0 0 0 3px #2f3438, inset 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.ny-tray-spot {
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 92px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ny-ghost {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 84px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ny-ghost.is-on {
+  opacity: 0.95;
+}
+
+.ny-ghost svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes ny-shake {
+  25% {
+    translate: -6px 0;
+  }
+  75% {
+    translate: 6px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .ny-bench.ny-viewport {
+    max-height: none;
+  }
+  .ny-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(210px, 1fr) auto;
+    gap: 8px;
+    padding: 8px;
+  }
+  .ny-table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+  .ny-mat {
+    width: min(300px, 88%);
+    justify-self: center;
+  }
+  .ny-tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+  .ny-tray-spot {
+    height: 66px;
+  }
+  .ny-part small,
+  .ny-tray-spot small,
+  .ny-home {
+    margin-bottom: 2px;
+    padding: 0 5px;
+    font-size: 0.68rem;
+  }
+}
+
+/* ---------- The paper cards ---------- */
+
+.ny-big {
+  margin: 0;
+  color: #fff7e8;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.ny-big.ny-weapon {
+  font-size: 1.2rem;
+}
+
+.ny-notice .ny-card {
+  text-align: center;
+}
+
+.ny-rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #f3ead4;
+  color: #2b2114;
+  font-size: 1.05rem;
+}
+
+.ny-rows dt {
+  font-weight: 500;
+}
+
+.ny-rows dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.ny-rows .ny-empty {
+  color: #9c4a12;
+}
+
+.ny-licences,
+.ny-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ny-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ny-licence .mt-text,
+.ny-option .mt-text,
+.ny-material .mt-text {
+  display: grid;
+}
+
+.ny-screen .mt-choice small {
+  color: #d6c6a8;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.ny-papers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ny-paper {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-height: 120px;
+  padding: 14px 12px;
+  border-radius: 6px;
+  background: #f3ead4;
+  color: #2b2114;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  font: 500 0.95rem/1.4 'Heebo', sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ny-paper b {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ny-paper small {
+  color: #5a4a33;
+}
+
+.ny-paper i {
+  align-self: end;
+  padding-top: 4px;
+  border-top: 1.5px dashed #9c8a68;
+  color: #6b5a40;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ny-paper.on {
+  box-shadow: 0 0 0 3px #f2b134, 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.ny-paper:disabled {
+  cursor: default;
+}
+
+.ny-paper:disabled:not(.done) {
+  opacity: 0.55;
+}
+
+.ny-paper.done i {
+  color: #167043;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.ny-ask-box {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(242, 177, 52, 0.12);
+}
+
+.ny-kit svg {
+  display: block;
+  width: min(260px, 70%);
+  margin: 0 auto;
+}
+
+.ny-break-body {
+  display: grid;
+  gap: 10px;
+}
+
+.ny-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f3ead4;
+  color: #2b2114;
+}
+
+.ny-sheet-pic svg {
+  display: block;
+  width: 100%;
+  max-height: 48vh;
+}
+
+.ny-sheet h3 {
+  margin: 0 0 4px;
+  font: 800 1.02rem 'Heebo', sans-serif;
+}
+
+.ny-sheet ol {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: ny;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.ny-sheet li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  counter-increment: ny;
+}
+
+.ny-sheet li::before {
+  content: counter(ny);
+  flex: none;
+  min-width: 22px;
+  border-radius: 6px;
+  background: var(--c, #d9c9a3);
+  color: #1c140b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ny-mates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ny-mate {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: #3d3122;
+  color: #f6eddd;
+  box-shadow: inset 0 0 0 1px rgba(246, 237, 221, 0.2);
+  font: 500 0.98rem/1.35 'Heebo', sans-serif;
+  text-align: center;
+}
+
+button.ny-mate {
+  cursor: pointer;
+}
+
+button.ny-mate:hover:not(:disabled) {
+  background: #554326;
+}
+
+.ny-mate b {
+  font-size: 1.15rem;
+}
+
+.ny-mate small {
+  color: #d6c6a8;
+  font-size: 0.9rem;
+}
+
+.ny-mate-icon {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.ny-mate.high {
+  box-shadow: inset 0 0 0 3px #7fd9a6;
+}
+
+.ny-mate.low {
+  box-shadow: inset 0 0 0 3px #ff9d8c;
+}
+
+.ny-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ny-talk-lines {
+  display: grid;
+  gap: 6px;
+}
+
+.ny-talk-lines p {
+  margin: 0;
+  padding: 7px 12px;
+  border-inline-start: 4px solid #f2b134;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  line-height: 1.45;
+}
+
+.ny-talk-lines .good {
+  border-color: #7fd9a6;
+}
+
+.ny-talk-lines .bad {
+  border-color: #ff9d8c;
+}
+
+/* ---------- The ball track ---------- */
+
+.ny-card.ny-wide {
+  width: min(980px, 100%);
+}
+
+.ny-track {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ny-track > svg {
+  display: block;
+  width: 100%;
+}
+
+/* A laptop screen is low: the materials under the picture must stay in sight. */
+@media (min-width: 761px) {
+  .ny-card.ny-wide {
+    width: min(980px, 100%, 108vh);
+  }
+}
+
+.ny-track-spot {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  width: 84px;
+  padding: 0;
+  background: none;
+  color: #17120d;
+  cursor: pointer;
+  --spot: 40px;
+  transform: translate(-50%, calc(var(--spot) / -2));
+}
+
+.ny-track-spot span {
+  display: grid;
+  place-items: center;
+  width: var(--spot);
+  height: var(--spot);
+  border-radius: 50%;
+  background: rgba(255, 247, 232, 0.92);
+  box-shadow: 0 0 0 3px #f2b134, 0 4px 10px rgba(0, 0, 0, 0.35);
+  font: 800 1.15rem 'Heebo', sans-serif;
+}
+
+.ny-track-spot.has span {
+  box-shadow: 0 0 0 3px #2fa56c, 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ny-track-spot small {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 7px;
+  border-radius: 99px;
+  background: rgba(23, 18, 13, 0.8);
+  color: #fff7e8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ny-track-spot small.up {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+
+.ny-track-tools,
+.ny-choices.ny-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ny-track-tools:empty {
+  display: none;
+}
+
+.ny-choices.ny-sizes {
+  grid-column: 1 / -1;
+}
+
+.mt-choice.ny-material.on {
+  background: #f2b134;
+  color: #241a08;
+}
+
+.ny-screen .ny-material.on small {
+  color: #4a3510;
+}
+
+@media (max-width: 640px) {
+  .ny-licences,
+  .ny-options,
+  .ny-topic-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ny-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ny-paper {
+    min-height: 104px;
+    padding: 10px 8px;
+    font-size: 0.84rem;
+  }
+  .ny-sheet {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  .ny-sheet-pic svg {
+    max-height: 40vh;
+  }
+  .ny-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ny-sheet ol {
+    font-size: 0.86rem;
+  }
+  .ny-mates {
+    gap: 6px;
+  }
+  .ny-mate {
+    padding: 10px 6px;
+    font-size: 0.9rem;
+  }
+  .ny-mate small {
+    font-size: 0.8rem;
+  }
+  .ny-track {
+    margin-inline: -8px;
+  }
+  .ny-track-spot {
+    --spot: 34px;
+    width: 42px;
+  }
+  .ny-track-spot small {
+    padding: 0 4px;
+    font-size: 0.62rem;
+  }
+  .ny-material .mt-key {
+    display: none;
+  }
+}
+
+/* ---------- The drive ---------- */
+
+.ny-tag {
+  justify-self: center;
+  margin: 0 auto;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #7fc7ae;
+  color: #10291f;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ny-drive-card .pp-title,
+.ny-drive-card .pp-sub {
+  text-align: center;
+}
+
+.ny-two {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ny-drive .ny-head .pp-eyebrow {
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: #7fc7ae;
+  color: #10291f;
+  letter-spacing: 0;
+}
+
+.ny-check {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 15, 8, 0.78);
+  color: #fff7e8;
+  box-shadow: inset 0 0 0 2.5px #f2b134;
+  font: 800 1rem 'Heebo', sans-serif;
+}
+
+.ny-check.good {
+  background: #1d7a50;
+  box-shadow: inset 0 0 0 2.5px #8ff0b9;
+}
+
+.ny-pads {
+  display: grid;
+  direction: ltr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ny-pads[hidden] {
+  display: none;
+}
+
+.ny-pads .ny-hold {
+  min-height: 56px;
+  padding-inline: 6px;
+}
+
+.ny-mirror {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px #1b150f, 0 6px 18px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ny-mirror small {
+  position: absolute;
+  inset-inline-start: 8px;
+  bottom: 3px;
+  color: #fff7e8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-shadow: 0 1px 4px #000;
+}

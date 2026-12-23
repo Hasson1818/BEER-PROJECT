@@ -128,6 +128,10 @@ export const ACHIEVEMENTS = [
   { id: 'psagot-accepted', group: 'psagot', icon: '🎓', title: 'חניך/ת פסגות', desc: 'עברת את כל הוועדות והגעת ליום החיול.', points: 5 },
   { id: 'psagot-patient', group: 'psagot', icon: '✉️', title: 'קודם אישור בכתב', desc: 'לא שילמת מקדמה לאוניברסיטה לפני האישור הסופי.', points: 2 },
 
+  { id: 'paramedics-done', group: 'paramedics', icon: '🩺', title: 'התשובה הגיעה', desc: 'סיימת את מיון הקפ״צ וקיבלת תשובה.', points: 5 },
+  { id: 'paramedics-placed', group: 'paramedics', icon: '🚑', title: 'חניך/ת קפ״צ', desc: 'עברת את המיון והמשכת לקורס הפרמדיקים הצבאיים.', points: 4 },
+  { id: 'paramedics-field', group: 'paramedics', icon: '⛑️', title: 'קפ״צ ללוחמים', desc: 'לא עברת בפעם הראשונה, וחזרת מהשטח שנה אחר כך.', points: 2 },
+
   { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
   { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
   { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },

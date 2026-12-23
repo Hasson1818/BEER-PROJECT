@@ -1,0 +1,659 @@
+/* מיון קפ״צ: on top of the shared game styles and the pilot-path screens. Deep green, like a field dressing, with a warm red.
+   The shared styles load after this file, so whatever changes a shared class here names both classes. */
+
+body {
+  background: #081a19;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.pp-screen.pm-screen {
+  background: radial-gradient(1200px 700px at 50% 10%, #14403c 0%, #071615 72%);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* The clock and the objective would show through the top of the full-screen cards. */
+body:has(.pm-screen) #hud {
+  visibility: hidden;
+}
+
+.pm-card {
+  display: grid;
+  gap: 12px;
+  width: min(900px, 100%);
+  min-width: 0;
+  margin: auto;
+  padding: clamp(12px, 3vw, 26px);
+  border-radius: 16px;
+  background: rgba(5, 22, 21, 0.82);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(130, 220, 200, 0.18);
+}
+
+.pm-card > * {
+  min-width: 0;
+}
+
+.pm-card .pp-sub,
+.pm-card .pp-eyebrow,
+.pm-card .pp-title {
+  margin-bottom: 0;
+}
+
+.pm-card .pp-sub {
+  color: #a9c7c1;
+}
+
+.pm-small {
+  margin: 0;
+  color: #a9c7c1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.pm-count {
+  margin: 0;
+  color: #a9c7c1;
+  font-weight: 700;
+}
+
+.pm-done {
+  justify-self: center;
+}
+
+.pm-screen .pp-btn,
+.mt-screen .pp-btn {
+  border: 0;
+}
+
+/* Numbered choices. */
+.pm-choices {
+  display: grid;
+  gap: 8px;
+}
+
+.pm-evening {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mt-choice.pm-choice {
+  width: 100%;
+  background: #15403b;
+}
+
+.mt-choice.pm-choice:hover:not(:disabled),
+.mt-choice.pm-choice:focus-visible {
+  background: #1d5a53;
+  box-shadow: inset 0 0 0 2px #6fe0c4;
+  outline: none;
+}
+
+.mt-choice.pm-choice .mt-text {
+  text-align: start;
+  line-height: 1.4;
+}
+
+.mt-choice.pm-choice:disabled {
+  opacity: 0.55;
+}
+
+.mt-choice.pm-choice.good,
+.mt-choice.pm-choice.bad {
+  opacity: 1;
+}
+
+.mt-choice.pm-choice.good {
+  background: #17895f;
+}
+
+.mt-choice.pm-choice.bad {
+  background: #8a2b2b;
+}
+
+/* The volunteer declaration. */
+.pm-form {
+  width: min(620px, 100%);
+}
+
+.pm-paper {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 6px;
+  background: #f6f1e4;
+  color: #2b2a24;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Task A: five evenings. */
+.pm-nights {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pm-night {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #a9c7c1;
+}
+
+.pm-night b {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.pm-night.done {
+  background: rgba(111, 224, 196, 0.14);
+}
+
+.pm-night.on {
+  background: rgba(242, 201, 76, 0.14);
+  box-shadow: inset 0 0 0 2px #f2c94c;
+  color: #fff;
+}
+
+.pm-meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.pm-meter {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  color: #dff3ee;
+}
+
+.pm-meter > span {
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pm-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3fbf9f, #9af0d8);
+  transition: width 0.4s ease;
+}
+
+.pm-meter b {
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-stage {
+  display: grid;
+  gap: 12px;
+  min-height: 190px;
+  align-content: start;
+}
+
+.pm-stage-title {
+  margin: 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.pm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 10px;
+}
+
+/* An index card with a red line at the top. */
+.pm-flash {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 14px 16px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fffdf6 0 40px, #e4574a 40px 42px, #fffdf6 42px);
+  color: #23312f;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  animation: pm-in 0.35s ease both;
+}
+
+.pm-flash:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.pm-flash:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.pm-flash b {
+  height: 28px;
+  font-size: 1.05rem;
+}
+
+.pm-flash p {
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+.pm-q {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+/* The phone buzzes on the desk. */
+.pm-buzz {
+  justify-self: center;
+  width: min(460px, 100%);
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #f4f1e8;
+  color: #22302e;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  animation: pm-buzz 0.5s ease 2;
+}
+
+.pm-buzz p {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+}
+
+/* Task B: the online test. */
+.mt-logo.pm-logo {
+  background: linear-gradient(140deg, #d9483b, #8c1f1f);
+  box-shadow: 0 10px 30px rgba(190, 50, 40, 0.45);
+  font-size: 2.6rem;
+}
+
+.mt-item .pm-choices {
+  width: min(620px, 100%);
+}
+
+.pm-hint,
+.pm-tag-seen {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.pm-hint {
+  border-radius: 14px;
+  background: #f4f1e8;
+  color: #22302e;
+}
+
+.pm-tag-seen {
+  background: rgba(111, 224, 196, 0.16);
+  color: #8ff0d4;
+  font-size: 0.85rem;
+}
+
+/* The bag. */
+.bag-grid.pm-bag {
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  margin: 0;
+}
+
+.pm-bag .pm-item {
+  min-height: 48px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+}
+
+.pm-bag .pm-item.packed {
+  background: #1d6b60;
+  color: #f1fffb;
+}
+
+.pm-icon {
+  font-size: 1.3rem;
+}
+
+/* Task C: the group table. */
+.pm-table {
+  gap: 9px;
+  width: min(1040px, 100%);
+  padding-block: 14px;
+}
+
+.pm-circle {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: radial-gradient(ellipse at center, #3a2c1e 0%, #20170e 85%);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
+
+.pm-seat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 2px;
+  border-radius: 10px;
+  color: #efe6d6;
+  font-size: 0.85rem;
+  transition: transform 0.15s, background 0.15s, opacity 0.3s;
+}
+
+.pm-seat-icon {
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.pm-seat.me {
+  background: rgba(111, 224, 196, 0.18);
+  box-shadow: inset 0 0 0 1px #6fe0c4;
+}
+
+.pm-seat.talking {
+  background: #f2c94c;
+  color: #1c1405;
+  transform: translateY(-2px);
+}
+
+.pm-seat.out {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.pm-cas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pm-casualty {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  border-inline-start: 5px solid #e4574a;
+  background: #f6f1e4;
+  color: #23312f;
+  font: 500 0.95rem/1.35 'Heebo', sans-serif;
+  text-align: start;
+}
+
+.pm-casualty small {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+}
+
+.pm-casualty .mt-key {
+  background: rgba(35, 49, 47, 0.14);
+}
+
+.pm-cas.live .pm-casualty {
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.65);
+}
+
+.pm-cas.live .pm-casualty:hover,
+.pm-cas.live .pm-casualty:focus-visible {
+  background: #ffe9a6;
+  outline: none;
+}
+
+.pm-casualty.picked {
+  background: #ffd75e;
+  box-shadow: 0 0 0 3px #f2c94c;
+}
+
+.pm-feed {
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  min-height: 132px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.pm-line {
+  margin: 0;
+  color: #d9ebe7;
+  line-height: 1.45;
+  animation: pm-in 0.3s ease both;
+}
+
+.pm-line b {
+  color: #8ff0d4;
+}
+
+.pm-acts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 46px;
+}
+
+.pm-acts > :last-child {
+  scroll-margin-bottom: 16px;
+}
+
+.pm-acts .pp-btn {
+  grid-column: 1 / -1;
+}
+
+.kh-timebar.pm-solo-bar {
+  height: 14px;
+}
+
+.kh-timebar.pm-solo-bar span {
+  background: linear-gradient(90deg, #e4574a, #f2c94c);
+}
+
+.pm-table.solo .pm-circle,
+.pm-table.solo .pm-acts {
+  display: none;
+}
+
+.pm-table.solo .pm-solo-bar {
+  order: -1;
+}
+
+.pm-table.solo .pp-title {
+  order: -2;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  text-align: center;
+}
+
+.pm-table.solo .pp-eyebrow {
+  order: -3;
+}
+
+/* Fact cards with their labels. */
+.pm-route {
+  width: min(1080px, 100%);
+}
+
+.pm-route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 10px;
+}
+
+.pm-fact {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(130, 220, 200, 0.16);
+}
+
+.pm-fact h3 {
+  margin: 0;
+  color: #fff;
+  font: 800 1.05rem 'Heebo', sans-serif;
+}
+
+.pm-fact ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 18px;
+  color: #d9ebe7;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.pm-fact-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #a9c7c1;
+}
+
+.pm-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #2b8f74;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.pm-tag.news {
+  background: #2f6fb5;
+}
+
+.pm-tag.prep {
+  background: #8a5cc2;
+}
+
+.pm-tag.old {
+  background: #8a7340;
+}
+
+.pm-tag.game {
+  background: #b04a3f;
+}
+
+/* The epilogue: a guard post at night (there is no picture for it). */
+.pm-field .kh-room {
+  background:
+    radial-gradient(3px 3px at 18% 14%, #fff, transparent),
+    radial-gradient(2px 2px at 42% 8%, #dfe9ff, transparent),
+    radial-gradient(2px 2px at 63% 19%, #fff, transparent),
+    radial-gradient(3px 3px at 84% 11%, #dfe9ff, transparent),
+    linear-gradient(180deg, #050b18 0%, #12223a 55%, #2a2a20 56%, #14140e 100%);
+}
+
+@keyframes pm-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pm-buzz {
+  20% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 760px) {
+  .pm-acts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pm-cas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pm-evening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pm-circle {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pm-seat {
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+  .pm-seat-icon {
+    font-size: 1.05rem;
+  }
+  .pm-casualty {
+    padding: 6px 8px;
+  }
+  .pm-casualty small {
+    font-size: 0.84rem;
+  }
+  .pm-feed {
+    min-height: 112px;
+    max-height: none;
+    font-size: 0.92rem;
+  }
+  .mt-choice.pm-choice {
+    font-size: 0.94rem;
+  }
+  .bag-grid.pm-bag {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On touch screens the shared mute button sits over the left side of the cards (top: 112px). While a full-screen card is
+   open it moves to the top corner: over the empty side of the browser bar, and beside the small title of the cards. */
+@media (pointer: coarse) {
+  body:has(.pm-screen, .mt-screen) #mute-button {
+    top: 10px;
+    left: 12px;
+  }
+  .pm-card > .pp-eyebrow,
+  .pm-study-head > .pp-eyebrow {
+    padding-inline-end: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-flash,
+  .pm-line,
+  .pm-buzz {
+    animation: none;
+  }
+}

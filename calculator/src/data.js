@@ -45,6 +45,7 @@ const MF = ['m', 'f'];
 const M = ['m'];
 const F = ['f'];
 const OFF = 'רשמי (מתגייסים, 11.2026)';
+const OFF13 = 'רשמי (מתגייסים, נקרא 12.2026)';
 const PREP = 'אתר הכנה';
 const MIX = 'רשמי ואתרי הכנה';
 const SNIP = 'רשמי (מתקציר חיפוש)';
@@ -145,6 +146,9 @@ export const UNITS = [
   { id: 'mp', cat: 'support', name: 'שוטר/ת צבאי/ת', req: { profile: 45, dapar: 40, hebrew: 6, maa: { command: 3, organize: 2, frame: 3 } }, gender: MF, src: OFF, note: 'ציוני המא״ה לבנות בלבד. הדף דורש גם "יחסי אנוש 3".', traits: T(0.5, 1, 0, 0, 2, 0, 2, 1, 'land', 1, 1, 2) },
   { id: 'metzah', cat: 'support', name: 'חוקר/ת מצ״ח', req: { profile: 64, dapar: 50, hebrew: 7 }, gender: MF, selection: 'יום מיון של ארבע תחנות', src: OFF, note: 'תומך לחימה לפי הדף (נקרא 12.2026). בנות משרתות 32 חודשים.', stage: '../metzah/?new=1', traits: T(0.5, 0.5, 1, 0, 1.5, 0.5, 3, 3, 'land', 0.5, 2, 2) },
   { id: 'spokes', cat: 'support', name: 'כתב/ת דובר צה״ל', req: { profile: 25, dapar: 70, hebrew: 7, notCombatMen: true, maa: { info: 3, frame: 3, organize: 2 } }, gender: MF, selection: 'מיון בשני שלבים', src: OFF, note: 'לא פתוח לבנים שמיועדים ללחימה. דורש גם גמישות מחשבתית 3.', stage: '../dover/?new=1', traits: T(0, 0, 1, 0, 2, 1, 2, 2, 'land', 1, 3, 0) },
+  { id: 'armyband', cat: 'support', name: 'זמר/ת או נגן/ית בלהקה צבאית', req: { profile: 45, hebrew: 8, notCombatMen: true, maa: { team: 3, organize: 3 } }, gender: MF, selection: 'שאלון ואודישן', src: OFF13, note: 'לא פתוח לבנים שמיועדים ללחימה. נרשמים לבד באתר באוגוסט, ונבחנים פעם בשנה. ציוני המא״ה כתובים לשירה.', stage: '../hevi-bidur/?new=1', traits: T(0, 0.5, 1.5, 0, 1, 0.5, 3, 1, 'land', 1, 3, 0) },
+  { id: 'armytheatre', cat: 'support', name: 'שחקן/ית בתיאטרון צה״ל', req: { profile: 25, hebrew: 8, notCombatMen: true, maa: { team: 3, organize: 3 } }, gender: MF, selection: 'שאלון ואודישן', src: OFF13, note: 'לא פתוח לבנים שמיועדים ללחימה. נרשמים לבד באתר באוגוסט, ונבחנים פעם בשנה.', stage: '../hevi-bidur/?new=1', traits: T(0, 0, 1.5, 0, 1, 0, 3, 1.5, 'land', 1, 3, 0) },
+  { id: 'armyproducer', cat: 'support', name: 'מפיק/ת בלהקות הצבאיות', req: { profile: 45, dapar: 70, hebrew: 8, notCombatMen: true, maa: { command: 4, attention: 3 } }, gender: MF, selection: 'שאלון, ריאיון ויום מיון', src: OFF13, note: 'לא פתוח לבנים שמיועדים ללחימה. נרשמים לבד באתר באוגוסט, ונבחנים פעם בשנה.', stage: '../hevi-bidur/?new=1', traits: T(0, 0.5, 1, 0, 1, 1.5, 3, 2, 'land', 1, 3, 1.5) },
   { id: 'galatz', cat: 'support', name: 'גלי צה״ל', req: { profile: 25, dapar: 70, hebrew: 8, notCombatMen: true }, gender: MF, selection: 'מיון', src: SNIP, note: 'לא פתוח לבנים שמיועדים ללחימה. המיונים הופסקו ב־12.2025. בג״ץ ביטל את סגירת התחנה ב־20.08.2026, ולא פורסם אם המיונים חודשו.', traits: T(0, 0, 1.5, 0, 3, 1, 2, 2, 'land', 0, 3, 0) },
   { id: 'hfops', cat: 'support', name: 'סמב״צ/ית פיקוד העורף', req: { profile: 45, dapar: 40, hebrew: 7, maa: { tech: 2, organize: 3, info: 2 } }, gender: MF, src: OFF, note: 'שבוע בבית ושבוע בבסיס, לפי הדף.', traits: T(0, 0, 0, 0, 2.5, 2, 1, 2, 'land', 0, 1, 1) },
   { id: 'opsroom', cat: 'support', name: 'חדר מבצעים · סמב״צית יבשה', req: { profile: 25, maa: { attention: 3, info: 3, organize: 2, team: 3 } }, gender: F, selection: 'מיון', src: OFF, traits: T(0, 0, 0, 0, 1.5, 2, 0, 2, 'land', 0, 1, 0) },

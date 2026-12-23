@@ -136,6 +136,10 @@ export const ACHIEVEMENTS = [
   { id: 'kzuna-yeudit-placed', group: 'kzuna-yeudit', icon: '🎖️', title: 'קצין/ה בדרך', desc: 'התקבלת לאחד ממסלולי הקצונה הייעודית והמשכת.', points: 4 },
   { id: 'kzuna-yeudit-ears', group: 'kzuna-yeudit', icon: '👂', title: 'שמעת את כולם', desc: 'בשיחה הקבוצתית: גילית מי על השתק, נתת לשקטה לדבר, וכל חמש המשימות הגיעו לאדם הנכון.', points: 2 },
 
+  { id: 'hevi-bidur-done', group: 'hevi-bidur', icon: '🎬', title: 'הבא בתור', desc: 'סיימת את האודישנים וקיבלת תשובה.', points: 5 },
+  { id: 'hevi-bidur-stage', group: 'hevi-bidur', icon: '🎤', title: 'עולים לבמה', desc: 'התקבלת ללהקה צבאית, לתיאטרון צה״ל או להפקה.', points: 4 },
+  { id: 'hevi-bidur-voice', group: 'hevi-bidur', icon: '🎶', title: 'הקול שלי', desc: 'הכנת את הקולות הנכונים, והחזקת את שלך גם כשהלהקה שרה בלעדיו.', points: 2 },
+
   { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
   { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
   { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },

@@ -615,6 +615,7 @@ async function results(game) {
     buttons: [
       { id: 'again', label: 'לנסות שוב' },
       { id: 'menu', label: 'לתפריט הראשי', secondary: true },
+      { id: 'atuda', label: 'עוד תוכניות בעתודה', secondary: true },
       { id: 'calc', label: 'למחשבון צה״ל', secondary: true },
     ],
   });
@@ -623,7 +624,8 @@ async function results(game) {
   if (choice === 'again') {
     unlock('persistence');
     window.location.href = './?new=1';
-  } else if (choice === 'calc') window.location.href = '../calculator/';
+  } else if (choice === 'atuda') window.location.href = '../atuda/?new=1';
+  else if (choice === 'calc') window.location.href = '../calculator/';
   else window.location.href = '../main-screen/';
 }
 

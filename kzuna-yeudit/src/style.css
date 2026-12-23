@@ -1,0 +1,865 @@
+/* מיון לקצונה ייעודית: on top of the shared game styles and the pilot-path screens. Olive and brass. */
+
+body {
+  background: #10180f;
+}
+
+.clock .day {
+  margin-inline-end: 6px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.pp-screen.kz-screen {
+  background: radial-gradient(1200px 700px at 50% 12%, #33472f 0%, #10180f 72%);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* The clock and the objective would show through behind the full-screen cards. */
+body:has(.kz-screen) #hud,
+body:has(.kz-call) #hud {
+  visibility: hidden;
+}
+
+.kz-card {
+  display: grid;
+  gap: 12px;
+  width: min(1000px, 100%);
+  min-width: 0;
+  margin: auto;
+  padding: clamp(14px, 3vw, 28px);
+  border-radius: 16px;
+  background: rgba(16, 26, 18, 0.86);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(214, 190, 120, 0.22);
+}
+
+.kz-card > *,
+.kz-board > * {
+  min-width: 0;
+}
+
+.kz-screen .pp-eyebrow {
+  color: #e2c56c;
+}
+
+.kz-form {
+  display: grid;
+  gap: 14px;
+  width: min(640px, 100%);
+  margin: 0 auto;
+}
+
+.kz-q {
+  margin: 4px 0;
+  color: #fff;
+  font: 700 1.25rem/1.45 'Heebo', sans-serif;
+  text-align: center;
+}
+
+.kz-form .kh-note {
+  text-align: center;
+}
+
+.kz-choices .mt-text {
+  text-align: start;
+  line-height: 1.4;
+}
+
+/* ---------- The ranking board ---------- */
+
+.kz-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 14px;
+  align-items: start;
+}
+
+.kz-board-head,
+.kz-foot {
+  grid-column: 1 / -1;
+}
+
+.kz-board-head .pp-sub {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.kz-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+  gap: 10px;
+}
+
+.kz-track {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f4efdf;
+  color: #26291c;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.kz-track p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.kz-track-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kz-track-names {
+  display: grid;
+  min-width: 0;
+}
+
+.kz-track-names b {
+  font-size: 1.1rem;
+}
+
+.kz-track-names small {
+  color: #5d5f4b;
+}
+
+.kz-track-icon {
+  font-size: 1.5rem;
+}
+
+.kz-role {
+  font-weight: 700;
+}
+
+.kz-profile strong {
+  font-size: 1.05rem;
+}
+
+.kz-split-title {
+  color: #8a3d00;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.kz-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.kz-page {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  align-content: center;
+  padding: 6px 4px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #d98a3d;
+  text-align: center;
+}
+
+.kz-page small {
+  color: #6a5a44;
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+
+.kz-page strong {
+  color: #8a3d00;
+}
+
+.kz-neq {
+  color: #b3541e;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.kz-lines {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.kz-src {
+  color: #6a6c57;
+  font-size: 0.74rem;
+}
+
+.kz-foot {
+  margin: 0;
+  color: #a9b69a;
+}
+
+.kz-pill {
+  align-self: flex-start;
+  margin-top: auto !important;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #cfe3c0;
+  color: #234514;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.is-split .kz-pill {
+  background: #ffdcae;
+  color: #7a3500;
+}
+
+.kz-track.is-closed {
+  background: #cfcbbd;
+}
+
+.is-closed .kz-pill {
+  background: #e7b8ae;
+  color: #6b1d10;
+}
+
+.kz-why {
+  color: #5a4a2c;
+  font-size: 0.82rem;
+}
+
+.kz-add {
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  background: #3d5a34;
+  color: #fff;
+  font: 800 0.95rem 'Heebo', sans-serif;
+  cursor: pointer;
+}
+
+.kz-add.on {
+  background: #c79a2b;
+  color: #221a02;
+}
+
+.kz-add:disabled {
+  background: #a7a496;
+  color: #4d4c42;
+  cursor: not-allowed;
+}
+
+.kz-mine {
+  position: sticky;
+  top: 0;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #1c2a1c;
+  box-shadow: inset 0 0 0 1px rgba(214, 190, 120, 0.35);
+}
+
+.kz-mine h3 {
+  margin: 0;
+  color: #e2c56c;
+}
+
+.kz-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kz-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f2e4;
+}
+
+.kz-list b {
+  flex: 1;
+  min-width: 0;
+}
+
+.kz-empty {
+  color: #b9c3a8 !important;
+  font-size: 0.9rem;
+}
+
+.kz-place {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e2c56c;
+  color: #221a02;
+  font-weight: 800;
+}
+
+.kz-move {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+}
+
+.kz-move:disabled {
+  opacity: 0.25;
+}
+
+.kz-live {
+  min-height: 1.3em;
+  margin: 0;
+  color: #cdd8bd;
+  font-size: 0.85rem;
+}
+
+/* ---------- Before the call ---------- */
+
+.kz-lobby {
+  width: min(860px, 100%);
+}
+
+.kz-lobby-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.kz-preview-box {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.kz-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #8d8674, #6b6555);
+  box-shadow: 0 0 0 3px #0b110a, 0 10px 26px rgba(0, 0, 0, 0.5);
+  transition: filter 0.3s;
+}
+
+.kz-preview[data-device='phone'] {
+  width: 48%;
+  aspect-ratio: 9 / 16;
+}
+
+.kz-preview > i {
+  position: absolute;
+  font-style: normal;
+}
+
+.kz-head {
+  left: 50%;
+  top: 26%;
+  width: 27%;
+  aspect-ratio: 1;
+  margin-left: -13.5%;
+  border-radius: 50%;
+  background: #cf9f80;
+}
+
+.kz-body {
+  left: 50%;
+  top: 64%;
+  width: 56%;
+  height: 50%;
+  margin-left: -28%;
+  border-radius: 45% 45% 0 0;
+  background: #46618a;
+}
+
+.kz-window {
+  inset: 8% 12% auto;
+  height: 52%;
+  border-radius: 6px;
+  background: #fffef2;
+  box-shadow: 0 0 60px 30px rgba(255, 252, 225, 0.9);
+  opacity: 0;
+}
+
+.kz-preview[data-light='back'] .kz-window {
+  opacity: 1;
+}
+
+.kz-preview[data-light='back'] .kz-head,
+.kz-preview[data-light='back'] .kz-body {
+  background: #2c2620;
+}
+
+.kz-lamp {
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 240, 200, 0.5), transparent 62%);
+  opacity: 0;
+}
+
+.kz-preview[data-light='front'] .kz-lamp {
+  opacity: 1;
+}
+
+.kz-family {
+  right: 6%;
+  bottom: 8%;
+  font-size: 2rem;
+  opacity: 0;
+}
+
+.kz-preview[data-spot='salon'] .kz-family {
+  opacity: 1;
+}
+
+.kz-preview-note {
+  margin: 0;
+  color: #cdd8bd;
+  font-weight: 700;
+}
+
+.kz-rows {
+  display: grid;
+  gap: 10px;
+}
+
+.kz-row {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kz-row legend {
+  padding: 0 0 6px;
+  color: #f5f2e4;
+  font-weight: 700;
+}
+
+.kz-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kz-opt {
+  display: flex;
+  flex: 1 1 120px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f2e4;
+  font: 700 0.95rem 'Heebo', sans-serif;
+  cursor: pointer;
+}
+
+.kz-opt.on {
+  background: #c79a2b;
+  color: #221a02;
+}
+
+/* ---------- The call (on top of the gallery of יום המא״ה) ---------- */
+
+.kz-call .zg-chat {
+  display: none;
+}
+
+.kz-call .zg-caption {
+  min-height: 4.2em;
+  display: block;
+  padding-top: 12px;
+}
+
+.kz-call .zg-choices {
+  gap: 8px;
+}
+
+.kz-call .zg-tile {
+  outline: none;
+}
+
+.kz-pick .zg-tile[role='button'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.kz-pick .zg-tile[role='button']:hover,
+.kz-pick .zg-tile[role='button']:focus-visible {
+  box-shadow: inset 0 0 0 3px #e2c56c;
+}
+
+.kz-num {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.55;
+}
+
+.kz-pick .kz-num {
+  background: #e2c56c;
+  color: #221a02;
+  opacity: 1;
+}
+
+.kz-badge {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 1.15rem;
+  animation: kz-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes kz-pulse {
+  to {
+    transform: scale(1.18);
+  }
+}
+
+.kz-dark {
+  background: linear-gradient(180deg, rgba(255, 253, 235, 0.35), rgba(8, 8, 8, 0.72) 45%);
+}
+
+.kz-next {
+  justify-self: center;
+  min-height: 44px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #e2c56c;
+  color: #221a02;
+  font: 800 1rem 'Heebo', sans-serif;
+  cursor: pointer;
+}
+
+/* Q W E R from left to right, like on the keyboard. */
+.kz-acts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  direction: ltr;
+}
+
+.kz-act {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #22301f;
+  color: #f5f2e4;
+  font: 700 0.92rem/1.25 'Heebo', sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(226, 197, 108, 0.35);
+}
+
+.kz-act:hover,
+.kz-act:focus-visible {
+  background: #3d5a34;
+  outline: none;
+  box-shadow: inset 0 0 0 2px #e2c56c;
+}
+
+/* Task cards over the gallery. */
+.zg-card.kz-task {
+  z-index: 3;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  background: rgba(18, 28, 19, 0.98);
+}
+
+.kz-task .pp-btn,
+.kz-task > .pp-btn {
+  justify-self: center;
+}
+
+.kz-task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  margin: -4px 0 0;
+  padding: 4px 0;
+  background: #121c13;
+}
+
+.kz-task-head h2 {
+  margin: 0;
+  color: #e2c56c;
+}
+
+.kz-brief {
+  color: #dfe7d2;
+  line-height: 1.5;
+}
+
+.kz-problems {
+  display: grid;
+  gap: 6px;
+}
+
+.kz-problem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.kz-problem p {
+  margin: 0;
+  color: #fff;
+}
+
+.kz-problem.current {
+  box-shadow: inset 0 0 0 2px #e2c56c;
+}
+
+.kz-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kz-slot {
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f5f2e4;
+  font: 700 0.9rem 'Heebo', sans-serif;
+  cursor: pointer;
+}
+
+.kz-slot.on {
+  background: #c79a2b;
+  color: #221a02;
+}
+
+.kz-keys {
+  color: #a9b69a;
+  font-size: 0.8rem;
+}
+
+.kz-brief-out {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 8px 30px 8px 10px;
+  border-radius: 10px;
+  background: #f4efdf;
+  color: #26291c;
+  line-height: 1.4;
+}
+
+.kz-brief-out li {
+  color: #9a9681;
+}
+
+.kz-brief-out li.full {
+  color: #26291c;
+  font-weight: 600;
+}
+
+.kz-line {
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.kz-line:hover,
+.kz-line:focus-visible {
+  outline: none;
+  text-decoration: line-through;
+}
+
+.kz-brief-pool {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kz-brief-pool .mt-text {
+  text-align: start;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.kz-debrief {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kz-debrief li {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-inline-start: 4px solid #e2c56c;
+}
+
+.kz-debrief li.good {
+  border-color: #7fcf8a;
+}
+
+.kz-debrief li.bad {
+  border-color: #ef7b66;
+}
+
+/* The final phone has long texts: keep the buttons on their own rows when there is no room. */
+.phone .actions .button {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 760px) {
+  .kz-board,
+  .kz-lobby-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kz-mine {
+    position: static;
+  }
+  .kz-preview-box {
+    max-width: 230px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .kz-call.zg-screen {
+    padding: 0;
+  }
+  .kz-call .zg-window {
+    height: 100%;
+    border-radius: 0;
+  }
+  .kz-call .zg-grid:not(.duo) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .kz-call .zg-grid.duo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 3fr 2fr;
+  }
+  .kz-call .zg-card {
+    inset: 6px;
+    padding: 12px;
+  }
+  .kz-task-head {
+    top: -12px;
+  }
+  .kz-call .zg-name {
+    max-width: calc(100% - 12px);
+    right: 6px;
+    font-size: 0.7rem;
+  }
+  .kz-acts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    direction: rtl;
+  }
+  .kz-call .zg-rec {
+    display: none;
+  }
+  .kz-call .zg-bar {
+    padding-inline-end: 52px;
+  }
+  .kz-brief-pool .kh-on {
+    display: none;
+  }
+  .kz-act .pp-kbd {
+    display: none;
+  }
+  .kz-problem,
+  .kz-brief-pool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kz-problem {
+    gap: 4px;
+    padding: 5px 8px;
+    font-size: 0.93rem;
+  }
+  .kz-problems {
+    gap: 5px;
+  }
+  .kz-slot {
+    min-height: 38px;
+  }
+  .kz-task .kz-brief {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+}
+
+/* Touch: no keyboard, so no hints about keys. The mute button moves into the bar at the top, away from the answers. */
+@media (pointer: coarse) {
+  .kz-keys {
+    display: none;
+  }
+  body:has(.kz-screen) #mute-button,
+  body:has(.kz-call) #mute-button {
+    top: 2px;
+    bottom: auto;
+    left: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kz-badge {
+    animation: none;
+  }
+}
+
+/* A phone with no score list: keep the buttons off the message. */
+.phone-screen .sms + .actions {
+  margin-top: 14px;
+}

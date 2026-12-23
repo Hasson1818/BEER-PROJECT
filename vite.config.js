@@ -41,6 +41,7 @@ export default defineConfig({
         havatzalot: page('./havatzalot/index.html'),
         psagot: page('./psagot/index.html'),
         paramedics: page('./paramedics/index.html'),
+        'kzuna-yeudit': page('./kzuna-yeudit/index.html'),
         bakum: page('./bakum/index.html'),
         calculator: page('./calculator/index.html'),
         interviewWeek: page('./interview-week/index.html'),

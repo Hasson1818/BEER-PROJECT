@@ -132,6 +132,10 @@ export const ACHIEVEMENTS = [
   { id: 'paramedics-placed', group: 'paramedics', icon: '🚑', title: 'חניך/ת קפ״צ', desc: 'עברת את המיון והמשכת לקורס הפרמדיקים הצבאיים.', points: 4 },
   { id: 'paramedics-field', group: 'paramedics', icon: '⛑️', title: 'קפ״צ ללוחמים', desc: 'לא עברת בפעם הראשונה, וחזרת מהשטח שנה אחר כך.', points: 2 },
 
+  { id: 'kzuna-yeudit-done', group: 'kzuna-yeudit', icon: '📋', title: 'עד התשובה', desc: 'הגעת לסוף המיון לקצונה הייעודית וקיבלת תשובה.', points: 5 },
+  { id: 'kzuna-yeudit-placed', group: 'kzuna-yeudit', icon: '🎖️', title: 'קצין/ה בדרך', desc: 'התקבלת לאחד ממסלולי הקצונה הייעודית והמשכת.', points: 4 },
+  { id: 'kzuna-yeudit-ears', group: 'kzuna-yeudit', icon: '👂', title: 'שמעת את כולם', desc: 'בשיחה הקבוצתית: גילית מי על השתק, נתת לשקטה לדבר, וכל חמש המשימות הגיעו לאדם הנכון.', points: 2 },
+
   { id: 'bakum-done', group: 'bakum', icon: '🎖️', title: 'חייל/ת!', desc: 'עברת את שרשרת החיול בבקו״ם ועלית לאוטובוס לטירונות.', points: 3 },
   { id: 'bakum-clean', group: 'bakum', icon: '🏷️', title: 'שרשרת נקייה', desc: 'כל המדבקות בפעם הראשונה, אף תחנה לא חסרה בבדיקה, נעליים במידה והפק״לים בכיס.', points: 4 },
   { id: 'bakum-boots', group: 'bakum', icon: '👟', title: 'מידה מושלמת', desc: 'היית בין מידות, מדדת, ויצאת מהאפסנאות עם נעליים במידה לפני החתימה.', points: 2 },
